@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -169,6 +170,22 @@
   .pop{position:fixed;z-index:10;pointer-events:none;color:#fff;text-shadow:0 0 6px #f3669a;animation:burst .7s ease-out forwards}
   @keyframes burst{to{translate:var(--x) var(--y);opacity:0;rotate:180deg}}
   @media (prefers-reduced-motion:reduce){.bling,.pop,.avatar i,.menu a,.btn.fill,h1{animation:none!important}.pop{display:none}}
+  /* ===== giấy trắng kẻ hồng + lề ===== */
+  body.note{
+    --le:max(28px, calc(50% - 368px)); /* vị trí đường lề */
+    background-color:#fff;
+    background-image:
+      linear-gradient(90deg,
+        transparent var(--le),
+        #ee8fb0 var(--le) calc(var(--le) + 1.5px),
+        transparent calc(var(--le) + 1.5px)),
+      repeating-linear-gradient(
+        transparent 0 27px,
+        #f7c6d8 27px 28px);
+  }
+  /* đẩy nội dung qua phải để không đè lên lề */
+  body.note #home,
+  body.note #foot{padding-left:44px}
 </style>
 </head>
 <body>
