@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -186,6 +187,22 @@
   /* đẩy nội dung qua phải để không đè lên lề */
   body.note #home,
   body.note #foot{padding-left:44px}
+/* ===== xanh lá pastel ===== */
+:root{--pale:#f1f9f2;--blush:#dcf0df;--pink:#b5dcbc;--rose:#4a9464;--deep:#2f5a41}
+body{background-image:linear-gradient(180deg,#d9efdd,#f2faf3 45%,#e3f3e5)}
+body.note{
+  background-image:
+    linear-gradient(90deg,transparent var(--le),#8cc79a var(--le) calc(var(--le) + 1.5px),transparent calc(var(--le) + 1.5px)),
+    repeating-linear-gradient(transparent 0 27px,#cbe7d0 27px 28px);
+}
+#lucky{background:#3f6e50e6}
+.tape{background:#a9d8b3b3}
+.card,.card:nth-child(n){box-shadow:0 6px 20px #4a946430}
+.menu a{background-image:linear-gradient(110deg,#fff 35%,#e3f5e6 50%,#fff 65%);box-shadow:0 8px 22px #6bbf8340,inset 0 0 0 3px #fff}
+.btn.fill{background-image:linear-gradient(110deg,#5ea877 35%,#94cca4 50%,#5ea877 65%);border-color:#5ea877}
+h1{background-image:linear-gradient(110deg,#4a9464 30%,#9fd3ad 45%,#f1fbf3 50%,#9fd3ad 55%,#4a9464 70%);filter:drop-shadow(0 2px 0 #fff) drop-shadow(0 0 10px #a9d8b3)}
+.avatar img.frame{filter:drop-shadow(0 4px 10px #4a946466)}
+.avatar i,.bling,.pop{text-shadow:0 0 6px #5fbf7c,0 0 14px #9bdcac}
 </style>
 </head>
 <body>
@@ -506,7 +523,7 @@ for (const a of document.querySelectorAll(".menu a")) a.onclick = e => {
 };
 // ===== máy quay may mắn =====
 let winner = null, spinTimer = null;
-const COLORS = ["#ff9ec1","#ffd6e5","#c9b6ff","#ffe29a","#b5e3d0"];
+const COLORS = ["#a8d8b3","#dcf0df","#c9b6ff","#ffe29a","#b5e3d0"];
 // mỗi char là một viên trong lồng kính
 [[18,132],[62,146],[108,142],[148,124],[36,98],[84,108],[126,94],[8,88],[62,70],[108,56],[150,78],[30,66]].forEach(([x,y],i) => {
   const c = CHARS[i % CHARS.length], b = make("div", "ball", c.emoji);
