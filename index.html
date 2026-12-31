@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -6,192 +8,192 @@
 <title>Đuổi Theo Mùa Hạ</title>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pattaya&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--pale:#fff0f5;--blush:#ffd6e5;--pink:#ff9ec1;--rose:#e65a8d;--deep:#8f2e55;--white:#fff}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:linear-gradient(180deg,var(--blush),var(--pale) 40%,var(--white));min-height:100vh;color:var(--deep);font-family:Quicksand,sans-serif;line-height:1.6}
-main,footer,#room,.page{max-width:760px;margin:auto;padding:24px 16px}
-header{text-align:center;padding:36px 0 24px}
-h1,h2{font-family:'Great Vibes',cursive;font-weight:400}
-h1{text-wrap:balance;font-family:Pattaya,cursive;font-size:clamp(3.2rem,14vw,5.5rem);line-height:1.15;color:var(--rose)}
-h2{font-size:2.4rem;color:var(--rose)}
-#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,260px));justify-content:center;gap:18px}
-button{font:inherit;color:inherit;cursor:pointer}
-.card{background:var(--white);border:2px solid var(--blush);border-radius:24px;overflow:hidden;box-shadow:0 8px 24px #e65a8d26;padding-bottom:14px;position:relative}
-.new{position:absolute;top:10px;right:10px;background:var(--rose);color:var(--white);border:2px solid var(--white);border-radius:99px;padding:3px 12px;font-size:.75rem;font-weight:700}
-.pic{aspect-ratio:3/4;display:grid;place-items:center;font-size:4rem;background:linear-gradient(160deg,var(--blush),var(--pink))}
-.pic img{width:100%;height:100%;object-fit:cover}
-.card b{display:block;font-size:1.15rem;padding:10px 8px 6px}
-.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:0 10px}
-.tags span{font-size:.75rem;font-weight:600;background:var(--pale);border:1px solid var(--pink);border-radius:99px;padding:2px 10px}
-.tags .adult{background:var(--rose);border-color:var(--rose);color:var(--white)}
-.btn{display:block;width:100%;margin-top:10px;padding:11px;border-radius:99px;border:2px solid var(--pink);background:var(--white);color:var(--deep);font-weight:700;text-decoration:none;text-align:center;cursor:pointer}
-.btn.fill{background:var(--rose);border-color:var(--rose);color:var(--white)}
-.btn:disabled{opacity:.6}
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-#dName{text-align:left;line-height:1.3;overflow-wrap:anywhere}
-.back{flex:none;font-weight:700;font-size:.85rem;text-decoration:none;color:var(--deep);background:var(--white);border:2px solid var(--pink);border-radius:99px;padding:6px 14px}
-#dTags{justify-content:flex-start;padding:0;margin-top:8px}
-#dDesc{margin-top:14px;white-space:pre-line}
-#dChat{margin:20px 0 28px;font-size:1.1rem}
-#search{width:100%;padding:12px 20px;border-radius:99px;border:2px solid var(--pink);background:var(--white);color:var(--deep);font:inherit}
-#filters{margin:14px 0 22px}
-#filters button{font-size:.82rem;font-weight:600;background:var(--white);border:1px solid var(--pink);border-radius:99px;padding:5px 13px}
-#filters button.on{background:var(--rose);border-color:var(--rose);color:var(--white)}
-#empty{text-align:center;padding:24px}
-#box{border-top:2px dashed var(--pink);padding-top:14px;text-align:center}
-.thanks{text-align:center;margin-top:36px;color:var(--rose);font-weight:600}
-.page h2{line-height:1.3}
-.menu{display:grid;gap:16px;max-width:420px;margin:0 auto}
-.menu a{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:1.2rem;color:var(--deep);background:var(--white);border:3px solid var(--pink);border-radius:99px;padding:18px;box-shadow:0 8px 24px #e65a8d26}
-.panel{background:var(--white);border:2px solid var(--blush);border-radius:24px;padding:18px;margin-top:16px;overflow-wrap:anywhere}
-.panel h3{color:var(--rose);margin-bottom:6px}
-.panel p{margin:6px 0}
-.panel a{color:var(--rose);font-weight:600}
-.divider{text-align:center;color:var(--pink);margin:16px 0}
-#loader{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;background:linear-gradient(180deg,var(--blush),var(--pale));font-weight:700;text-align:center}
-.bar{width:min(320px,85vw);height:30px;background:var(--white);border:3px solid var(--pink);border-radius:99px;padding:3px;overflow:hidden}
-#fill{height:100%;width:0;border-radius:99px;background:repeating-linear-gradient(45deg,var(--pink) 0 8px,var(--blush) 8px 16px)}
-#loader.run #fill{animation:fill 1.8s ease-in-out forwards}
-@keyframes fill{to{width:100%}}
-.hearts{display:flex;gap:8px;font-size:1.3rem;color:var(--rose)}
-.hearts span{animation:wave 1s ease-in-out infinite}
-@keyframes wave{50%{transform:translateY(-10px)}}
-.slogan{margin-top:6px;font-style:italic;font-weight:600}
-#luckyOpen{margin:0 0 18px;border-style:dashed}
-#lucky{position:fixed;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;background:#5e1d39e6;padding:20px;overflow:hidden}
-#lucky{overflow-y:auto;align-items:flex-start}
-.machine{width:min(340px,100%);margin:auto;text-align:center;position:relative;z-index:1;perspective:700px}
-.gacha{width:230px;margin:0 auto;transform-style:preserve-3d;transform:rotateX(4deg) rotateY(-9deg);filter:drop-shadow(14px 16px 14px #0005)}
-.cap{width:110px;height:26px;margin:0 auto -8px;position:relative;z-index:2;border-radius:50% 50% 8px 8px;background:linear-gradient(90deg,#b9416f,#ff9ec1 35%,#ffd6e5 45%,#e65a8d 70%,#a5365f)}
-.globe{width:210px;height:200px;margin:0 auto;border-radius:50%;position:relative;overflow:hidden;background:radial-gradient(circle at 35% 30%,#fff 0,#fff6 14%,#ffe3ee99 45%,#e9a3bfcc 100%);border:4px solid #fff;box-shadow:inset -18px -20px 30px #b9416f66,inset 10px 10px 20px #fff}
-.globe::after{content:"";position:absolute;left:28px;top:20px;width:52px;height:30px;border-radius:50%;background:#fffc;transform:rotate(-35deg);filter:blur(3px)}
-.ball{position:absolute;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:1.3rem;box-shadow:inset -8px -9px 12px #0003,inset 6px 6px 9px #fff,0 4px 6px #0003}
-.base{height:120px;margin:-14px 8px 0;position:relative;z-index:2;border-radius:20px 20px 28px 28px;background:linear-gradient(90deg,#a5365f,#e65a8d 18%,#ff9ec1 40%,#e65a8d 75%,#96305a);box-shadow:inset 0 6px 6px #fff8,inset 0 -12px 14px #0003}
-.knob{position:absolute;left:30px;top:30px;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d9d0d4 55%,#9d8f95);box-shadow:0 7px 0 #7c2a4b,0 9px 10px #0005}
-.knob::after{content:"";position:absolute;left:8px;right:8px;top:26px;height:12px;border-radius:6px;background:linear-gradient(#fff,#a8999f);box-shadow:0 3px 4px #0005}
-.chute{position:absolute;right:26px;top:34px;width:74px;height:60px;border-radius:14px 14px 22px 22px;background:#5e1d39;box-shadow:inset 0 8px 10px #000a,0 3px 0 #ffd6e5}
-#prize{position:absolute;left:14px;bottom:4px;opacity:0}
-.spinning .gacha{animation:shake .28s linear infinite}
-.spinning .ball{animation:tumble .55s ease-in-out infinite alternate}
-.spinning .knob{animation:turn .7s linear infinite}
-.done #prize{animation:drop .7s cubic-bezier(.3,1.6,.6,1) forwards}
-@keyframes shake{25%{translate:-4px 0;rotate:-1.5deg}75%{translate:4px 0;rotate:1.5deg}}
-@keyframes tumble{to{translate:var(--x) var(--y);rotate:300deg}}
-@keyframes turn{to{rotate:360deg}}
-@keyframes drop{from{opacity:0;translate:0 -46px}to{opacity:1;translate:0 0}}
-.panel-lucky{background:var(--pale);border:4px solid var(--pink);border-radius:26px;padding:14px;margin-top:14px}
-.reel{background:var(--white);border:3px solid var(--blush);border-radius:18px;padding:8px}
-#rEmoji{font-size:2.6rem;line-height:1.4}
-#rName{font-weight:700;font-size:1.15rem}
-.reel.win{animation:pop .5s ease}
-@keyframes pop{50%{transform:scale(1.08)}}
-@media (prefers-reduced-motion:reduce){.machine *{animation-duration:.01s!important;animation-iteration-count:1!important}}
-.confetti{position:absolute;top:-30px;font-size:1.3rem;color:var(--white);animation:fall 2.4s linear forwards}
-@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
-[hidden]{display:none!important}
-footer{text-align:center;font-size:.85rem}
+  :root{--pale:#fff0f5;--blush:#ffd6e5;--pink:#ff9ec1;--rose:#e65a8d;--deep:#8f2e55;--white:#fff}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:linear-gradient(180deg,var(--blush),var(--pale) 40%,var(--white));min-height:100vh;color:var(--deep);font-family:Quicksand,sans-serif;line-height:1.6}
+  main,footer,#room,.page{max-width:760px;margin:auto;padding:24px 16px}
+  header{text-align:center;padding:36px 0 24px}
+  h1,h2{font-family:'Great Vibes',cursive;font-weight:400}
+  h1{text-wrap:balance;font-family:Pattaya,cursive;font-size:clamp(3.2rem,14vw,5.5rem);line-height:1.15;color:var(--rose)}
+  h2{font-size:2.4rem;color:var(--rose)}
+  #grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,260px));justify-content:center;gap:18px}
+  button{font:inherit;color:inherit;cursor:pointer}
+  .card{background:var(--white);border:2px solid var(--blush);border-radius:24px;overflow:hidden;box-shadow:0 8px 24px #e65a8d26;padding-bottom:14px;position:relative}
+  .new{position:absolute;top:10px;right:10px;background:var(--rose);color:var(--white);border:2px solid var(--white);border-radius:99px;padding:3px 12px;font-size:.75rem;font-weight:700}
+  .pic{aspect-ratio:3/4;display:grid;place-items:center;font-size:4rem;background:linear-gradient(160deg,var(--blush),var(--pink))}
+  .pic img{width:100%;height:100%;object-fit:cover}
+  .card b{display:block;font-size:1.15rem;padding:10px 8px 6px}
+  .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:0 10px}
+  .tags span{font-size:.75rem;font-weight:600;background:var(--pale);border:1px solid var(--pink);border-radius:99px;padding:2px 10px}
+  .tags .adult{background:var(--rose);border-color:var(--rose);color:var(--white)}
+  .btn{display:block;width:100%;margin-top:10px;padding:11px;border-radius:99px;border:2px solid var(--pink);background:var(--white);color:var(--deep);font-weight:700;text-decoration:none;text-align:center;cursor:pointer}
+  .btn.fill{background:var(--rose);border-color:var(--rose);color:var(--white)}
+  .btn:disabled{opacity:.6}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  #dName{text-align:left;line-height:1.3;overflow-wrap:anywhere}
+  .back{flex:none;font-weight:700;font-size:.85rem;text-decoration:none;color:var(--deep);background:var(--white);border:2px solid var(--pink);border-radius:99px;padding:6px 14px}
+  #dTags{justify-content:flex-start;padding:0;margin-top:8px}
+  #dDesc{margin-top:14px;white-space:pre-line}
+  #dChat{margin:20px 0 28px;font-size:1.1rem}
+  #search{width:100%;padding:12px 20px;border-radius:99px;border:2px solid var(--pink);background:var(--white);color:var(--deep);font:inherit}
+  #filters{margin:14px 0 22px}
+  #filters button{font-size:.82rem;font-weight:600;background:var(--white);border:1px solid var(--pink);border-radius:99px;padding:5px 13px}
+  #filters button.on{background:var(--rose);border-color:var(--rose);color:var(--white)}
+  #empty{text-align:center;padding:24px}
+  #box{border-top:2px dashed var(--pink);padding-top:14px;text-align:center}
+  .thanks{text-align:center;margin-top:36px;color:var(--rose);font-weight:600}
+  .page h2{line-height:1.3}
+  .menu{display:grid;gap:16px;max-width:420px;margin:0 auto}
+  .menu a{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:1.2rem;color:var(--deep);background:var(--white);border:3px solid var(--pink);border-radius:99px;padding:18px;box-shadow:0 8px 24px #e65a8d26}
+  .panel{background:var(--white);border:2px solid var(--blush);border-radius:24px;padding:18px;margin-top:16px;overflow-wrap:anywhere}
+  .panel h3{color:var(--rose);margin-bottom:6px}
+  .panel p{margin:6px 0}
+  .panel a{color:var(--rose);font-weight:600}
+  .divider{text-align:center;color:var(--pink);margin:16px 0}
+  #loader{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;background:linear-gradient(180deg,var(--blush),var(--pale));font-weight:700;text-align:center}
+  .bar{width:min(320px,85vw);height:30px;background:var(--white);border:3px solid var(--pink);border-radius:99px;padding:3px;overflow:hidden}
+  #fill{height:100%;width:0;border-radius:99px;background:repeating-linear-gradient(45deg,var(--pink) 0 8px,var(--blush) 8px 16px)}
+  #loader.run #fill{animation:fill 1.8s ease-in-out forwards}
+  @keyframes fill{to{width:100%}}
+  .hearts{display:flex;gap:8px;font-size:1.3rem;color:var(--rose)}
+  .hearts span{animation:wave 1s ease-in-out infinite}
+  @keyframes wave{50%{transform:translateY(-10px)}}
+  .slogan{margin-top:6px;font-style:italic;font-weight:600}
+  #luckyOpen{margin:0 0 18px;border-style:dashed}
+  #lucky{position:fixed;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;background:#5e1d39e6;padding:20px;overflow:hidden}
+  #lucky{overflow-y:auto;align-items:flex-start}
+  .machine{width:min(340px,100%);margin:auto;text-align:center;position:relative;z-index:1;perspective:700px}
+  .gacha{width:230px;margin:0 auto;transform-style:preserve-3d;transform:rotateX(4deg) rotateY(-9deg);filter:drop-shadow(14px 16px 14px #0005)}
+  .cap{width:110px;height:26px;margin:0 auto -8px;position:relative;z-index:2;border-radius:50% 50% 8px 8px;background:linear-gradient(90deg,#b9416f,#ff9ec1 35%,#ffd6e5 45%,#e65a8d 70%,#a5365f)}
+  .globe{width:210px;height:200px;margin:0 auto;border-radius:50%;position:relative;overflow:hidden;background:radial-gradient(circle at 35% 30%,#fff 0,#fff6 14%,#ffe3ee99 45%,#e9a3bfcc 100%);border:4px solid #fff;box-shadow:inset -18px -20px 30px #b9416f66,inset 10px 10px 20px #fff}
+  .globe::after{content:"";position:absolute;left:28px;top:20px;width:52px;height:30px;border-radius:50%;background:#fffc;transform:rotate(-35deg);filter:blur(3px)}
+  .ball{position:absolute;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:1.3rem;box-shadow:inset -8px -9px 12px #0003,inset 6px 6px 9px #fff,0 4px 6px #0003}
+  .base{height:120px;margin:-14px 8px 0;position:relative;z-index:2;border-radius:20px 20px 28px 28px;background:linear-gradient(90deg,#a5365f,#e65a8d 18%,#ff9ec1 40%,#e65a8d 75%,#96305a);box-shadow:inset 0 6px 6px #fff8,inset 0 -12px 14px #0003}
+  .knob{position:absolute;left:30px;top:30px;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d9d0d4 55%,#9d8f95);box-shadow:0 7px 0 #7c2a4b,0 9px 10px #0005}
+  .knob::after{content:"";position:absolute;left:8px;right:8px;top:26px;height:12px;border-radius:6px;background:linear-gradient(#fff,#a8999f);box-shadow:0 3px 4px #0005}
+  .chute{position:absolute;right:26px;top:34px;width:74px;height:60px;border-radius:14px 14px 22px 22px;background:#5e1d39;box-shadow:inset 0 8px 10px #000a,0 3px 0 #ffd6e5}
+  #prize{position:absolute;left:14px;bottom:4px;opacity:0}
+  .spinning .gacha{animation:shake .28s linear infinite}
+  .spinning .ball{animation:tumble .55s ease-in-out infinite alternate}
+  .spinning .knob{animation:turn .7s linear infinite}
+  .done #prize{animation:drop .7s cubic-bezier(.3,1.6,.6,1) forwards}
+  @keyframes shake{25%{translate:-4px 0;rotate:-1.5deg}75%{translate:4px 0;rotate:1.5deg}}
+  @keyframes tumble{to{translate:var(--x) var(--y);rotate:300deg}}
+  @keyframes turn{to{rotate:360deg}}
+  @keyframes drop{from{opacity:0;translate:0 -46px}to{opacity:1;translate:0 0}}
+  .panel-lucky{background:var(--pale);border:4px solid var(--pink);border-radius:26px;padding:14px;margin-top:14px}
+  .reel{background:var(--white);border:3px solid var(--blush);border-radius:18px;padding:8px}
+  #rEmoji{font-size:2.6rem;line-height:1.4}
+  #rName{font-weight:700;font-size:1.15rem}
+  .reel.win{animation:pop .5s ease}
+  @keyframes pop{50%{transform:scale(1.08)}}
+  @media (prefers-reduced-motion:reduce){.machine *{animation-duration:.01s!important;animation-iteration-count:1!important}}
+  .confetti{position:absolute;top:-30px;font-size:1.3rem;color:var(--white);animation:fall 2.4s linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+  [hidden]{display:none!important}
+  footer{text-align:center;font-size:.85rem}
 
-/* ===== sổ tay scrapbook ===== */
-body{background:#fff8f6 linear-gradient(#f6cfdc66 1px,transparent 1px) 0 0/100% 28px;color:var(--deep)}
-h2 small,.menu small{display:block;font-family:Quicksand,sans-serif;font-size:.85rem;font-weight:600}
-h2{line-height:1.3}
-#grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:36px 16px;padding:14px 4px;align-items:start}
-.card{background:#fff;border:1px solid #f1dde3;border-radius:4px;overflow:visible;padding:10px 10px 14px;box-shadow:0 6px 16px #8f2e5530;rotate:-2deg;transition:rotate .2s,scale .2s}
-.card:nth-child(even){rotate:2deg}
-.card:nth-child(3n){rotate:-1deg}
-.card:hover,.card:focus-visible{rotate:0deg;scale:1.03}
-.pic{aspect-ratio:1;border-radius:2px;background:var(--tint,#ffd6e5);font-size:3.6rem}
-.card b{font-family:Pattaya,cursive;font-weight:400;font-size:1.25rem}
-.tags span{border-radius:6px;border:2px solid #fff;background:var(--blush);box-shadow:0 1px 3px #8f2e5540}
-.tags span:nth-child(3n+2){background:#fff0c2;rotate:2deg}
-.tags span:nth-child(3n){background:#e6dcff;rotate:-2deg}
-.tags span.adult{background:var(--rose)}
-.tape{position:absolute;top:-11px;left:50%;width:84px;height:24px;translate:-50% 0;rotate:-4deg;background:repeating-linear-gradient(45deg,var(--tape) 0 7px,#fff9 7px 12px);opacity:.85}
-.sticker{position:absolute;font-size:1.9rem;line-height:1;filter:drop-shadow(2px 0 #fff) drop-shadow(-2px 0 #fff) drop-shadow(0 2px #fff) drop-shadow(0 -2px #fff) drop-shadow(0 2px 2px #0003);pointer-events:none}
-.s1{left:-10px;top:-8px;rotate:-18deg}
-.s2{right:-10px;top:52%;rotate:16deg}
-.new{top:-12px;right:-10px;rotate:8deg;z-index:2}
-#room:not([hidden]){background:#fff;border:1px solid #f1dde3;border-radius:6px;box-shadow:0 6px 20px #8f2e5526;margin-top:20px;margin-bottom:20px;width:calc(100% - 24px)}
+  /* ===== sổ tay scrapbook ===== */
+  body{background:#fff8f6 linear-gradient(#f6cfdc66 1px,transparent 1px) 0 0/100% 28px;color:var(--deep)}
+  h2 small,.menu small{display:block;font-family:Quicksand,sans-serif;font-size:.85rem;font-weight:600}
+  h2{line-height:1.3}
+  #grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:36px 16px;padding:14px 4px;align-items:start}
+  .card{background:#fff;border:1px solid #f1dde3;border-radius:4px;overflow:visible;padding:10px 10px 14px;box-shadow:0 6px 16px #8f2e5530;rotate:-2deg;transition:rotate .2s,scale .2s}
+  .card:nth-child(even){rotate:2deg}
+  .card:nth-child(3n){rotate:-1deg}
+  .card:hover,.card:focus-visible{rotate:0deg;scale:1.03}
+  .pic{aspect-ratio:1;border-radius:2px;background:var(--tint,#ffd6e5);font-size:3.6rem}
+  .card b{font-family:Pattaya,cursive;font-weight:400;font-size:1.25rem}
+  .tags span{border-radius:6px;border:2px solid #fff;background:var(--blush);box-shadow:0 1px 3px #8f2e5540}
+  .tags span:nth-child(3n+2){background:#fff0c2;rotate:2deg}
+  .tags span:nth-child(3n){background:#e6dcff;rotate:-2deg}
+  .tags span.adult{background:var(--rose)}
+  .tape{position:absolute;top:-11px;left:50%;width:84px;height:24px;translate:-50% 0;rotate:-4deg;background:repeating-linear-gradient(45deg,var(--tape) 0 7px,#fff9 7px 12px);opacity:.85}
+  .sticker{position:absolute;font-size:1.9rem;line-height:1;filter:drop-shadow(2px 0 #fff) drop-shadow(-2px 0 #fff) drop-shadow(0 2px #fff) drop-shadow(0 -2px #fff) drop-shadow(0 2px 2px #0003);pointer-events:none}
+  .s1{left:-10px;top:-8px;rotate:-18deg}
+  .s2{right:-10px;top:52%;rotate:16deg}
+  .new{top:-12px;right:-10px;rotate:8deg;z-index:2}
+  #room:not([hidden]){background:#fff;border:1px solid #f1dde3;border-radius:6px;box-shadow:0 6px 20px #8f2e5526;margin-top:20px;margin-bottom:20px;width:calc(100% - 24px)}
 
-/* ===== bản trầm, gọn ===== */
-:root{--pale:#faf6f5;--blush:#ece0e2;--pink:#d3b6bd;--rose:#9d5c6d;--deep:#523c43}
-body{background:#fbf8f6}
-#grid{grid-template-columns:minmax(0,340px);justify-content:center;gap:40px}
-@media (min-width:700px){#grid{grid-template-columns:repeat(2,minmax(0,340px));gap:44px 28px}}
-.card,.card:nth-child(n){rotate:none;padding:12px 12px 20px;border-color:#eee6e4;box-shadow:0 4px 18px #523c4318}
-.card:hover,.card:focus-visible{scale:1.01}
-.pic{aspect-ratio:4/5;background:#f1e9e8}
-.tags span,.tags span:nth-child(n){background:none;border:1px solid var(--pink);box-shadow:none;rotate:none;border-radius:99px}
-.tags span.adult{background:var(--rose);border-color:var(--rose)}
-.tape{width:96px;height:22px;rotate:-2deg;background:#dcc8b6b3}
-.new{rotate:none}
+  /* ===== bản trầm, gọn ===== */
+  :root{--pale:#faf6f5;--blush:#ece0e2;--pink:#d3b6bd;--rose:#9d5c6d;--deep:#523c43}
+  body{background:#fbf8f6}
+  #grid{grid-template-columns:minmax(0,340px);justify-content:center;gap:40px}
+  @media (min-width:700px){#grid{grid-template-columns:repeat(2,minmax(0,340px));gap:44px 28px}}
+  .card,.card:nth-child(n){rotate:none;padding:12px 12px 20px;border-color:#eee6e4;box-shadow:0 4px 18px #523c4318}
+  .card:hover,.card:focus-visible{scale:1.01}
+  .pic{aspect-ratio:4/5;background:#f1e9e8}
+  .tags span,.tags span:nth-child(n){background:none;border:1px solid var(--pink);box-shadow:none;rotate:none;border-radius:99px}
+  .tags span.adult{background:var(--rose);border-color:var(--rose)}
+  .tape{width:96px;height:22px;rotate:-2deg;background:#dcc8b6b3}
+  .new{rotate:none}
 
-/* ===== avatar ===== */
-.avatar{position:relative;width:250px;height:250px;margin:28px auto 0}
-.avatar img{position:absolute;left:11%;top:11%;width:78%;height:78%;border-radius:50%;object-fit:cover}
-.avatar img.frame{left:0;top:0;width:100%;height:100%;border-radius:0;z-index:1;filter:drop-shadow(0 4px 10px #d95a8766)}
-.avatar i{position:absolute;z-index:2;font-style:normal;font-size:1.6rem;color:#fff;text-shadow:0 0 6px #f3669a,0 0 14px #f498bf;animation:twinkle 1.3s ease-in-out infinite}
-.menu{margin-top:44px}
+  /* ===== avatar ===== */
+  .avatar{position:relative;width:250px;height:250px;margin:28px auto 0}
+  .avatar img{position:absolute;left:11%;top:11%;width:78%;height:78%;border-radius:50%;object-fit:cover}
+  .avatar img.frame{left:0;top:0;width:100%;height:100%;border-radius:0;z-index:1;filter:drop-shadow(0 4px 10px #d95a8766)}
+  .avatar i{position:absolute;z-index:2;font-style:normal;font-size:1.6rem;color:#fff;text-shadow:0 0 6px #f3669a,0 0 14px #f498bf;animation:twinkle 1.3s ease-in-out infinite}
+  .menu{margin-top:44px}
 
-/* ===== giấy sổ tay ===== */
-body.note{background:#efe7e4 repeating-linear-gradient(transparent 0 26px,#fff 26px 29px)}
+  /* ===== giấy sổ tay ===== */
+  body.note{background:#efe7e4 repeating-linear-gradient(transparent 0 26px,#fff 26px 29px)}
 
-/* ===== máy bán kẹo trắng ===== */
-#lucky{background:#523c43e6}
-.cap{background:linear-gradient(90deg,#d8d2d3,#fff 35%,#fff 60%,#cfc8ca)}
-.globe{background:radial-gradient(circle at 35% 30%,#fff 0,#fff9 14%,#ffffff55 50%,#e8e4e6cc 100%);box-shadow:inset -18px -20px 30px #8a7f8340,inset 10px 10px 20px #fff}
-.base{height:158px;background:linear-gradient(90deg,#d5cfd1,#fff 25%,#fff 70%,#cbc4c6);box-shadow:inset 0 6px 6px #fff,inset 0 -12px 14px #0000001a}
-.knob{left:50%;margin-left:-37px;top:20px;width:74px;height:74px;padding:0;border:3px solid #fff;box-shadow:0 6px 0 #bbb2b5,0 9px 12px #0004;animation:glow 1.4s ease-in-out infinite}
-.knob::after{left:10px;right:10px;top:28px}
-.knob:disabled{cursor:default;animation:none}
-.knob:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
-.chute{right:auto;left:50%;margin-left:-37px;top:103px;height:46px;background:#6f6266;box-shadow:inset 0 8px 10px #0008,0 3px 0 #fff}
-#prize{bottom:0}
-@keyframes glow{50%{box-shadow:0 6px 0 #bbb2b5,0 0 0 7px #fff3b0cc,0 0 22px 12px #ffe98aaa}}
-.spark{position:absolute;color:#e8b923;font-style:normal;font-size:1.3rem;text-shadow:0 0 8px #fff3b0;animation:twinkle 1.1s ease-in-out infinite;pointer-events:none}
-@keyframes twinkle{50%{opacity:.2;scale:.6}}
-.hint{font-weight:700;margin:10px 0 0;color:#fff;text-shadow:0 0 6px #ffe98a,0 0 14px #ffe98a;animation:shine 1.4s ease-in-out infinite}
-@keyframes shine{50%{opacity:.55}}
+  /* ===== máy bán kẹo trắng ===== */
+  #lucky{background:#523c43e6}
+  .cap{background:linear-gradient(90deg,#d8d2d3,#fff 35%,#fff 60%,#cfc8ca)}
+  .globe{background:radial-gradient(circle at 35% 30%,#fff 0,#fff9 14%,#ffffff55 50%,#e8e4e6cc 100%);box-shadow:inset -18px -20px 30px #8a7f8340,inset 10px 10px 20px #fff}
+  .base{height:158px;background:linear-gradient(90deg,#d5cfd1,#fff 25%,#fff 70%,#cbc4c6);box-shadow:inset 0 6px 6px #fff,inset 0 -12px 14px #0000001a}
+  .knob{left:50%;margin-left:-37px;top:20px;width:74px;height:74px;padding:0;border:3px solid #fff;box-shadow:0 6px 0 #bbb2b5,0 9px 12px #0004;animation:glow 1.4s ease-in-out infinite}
+  .knob::after{left:10px;right:10px;top:28px}
+  .knob:disabled{cursor:default;animation:none}
+  .knob:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+  .chute{right:auto;left:50%;margin-left:-37px;top:103px;height:46px;background:#6f6266;box-shadow:inset 0 8px 10px #0008,0 3px 0 #fff}
+  #prize{bottom:0}
+  @keyframes glow{50%{box-shadow:0 6px 0 #bbb2b5,0 0 0 7px #fff3b0cc,0 0 22px 12px #ffe98aaa}}
+  .spark{position:absolute;color:#e8b923;font-style:normal;font-size:1.3rem;text-shadow:0 0 8px #fff3b0;animation:twinkle 1.1s ease-in-out infinite;pointer-events:none}
+  @keyframes twinkle{50%{opacity:.2;scale:.6}}
+  .hint{font-weight:700;margin:10px 0 0;color:#fff;text-shadow:0 0 6px #ffe98a,0 0 14px #ffe98a;animation:shine 1.4s ease-in-out infinite}
+  @keyframes shine{50%{opacity:.55}}
 
-/* ===== hồng pastel + bling ===== /
-:root{--pale:#fdf0f5;--blush:#f9dbe5;--pink:#f5b8d0;--rose:#d95a87;--deep:#7a3552}
-body{background:linear-gradient(180deg,#f9d5e1,#fdeef4 45%,#fbe0ea) fixed}
-body.note{background:#fbe2eb repeating-linear-gradient(transparent 0 26px,#fff 26px 29px)}
-.card,.card:nth-child(n){border-color:var(--blush);box-shadow:0 6px 20px #d95a8730}
-.pic{background:var(--blush)}
-.tape{background:#f3aecab3}
-.menu a{background:linear-gradient(110deg,#fff 35%,#ffe3ee 50%,#fff 65%) 0 0/250% 100%;box-shadow:0 8px 22px #f3669a40,inset 0 0 0 3px #fff;animation:sheen 3.2s linear infinite}
-.btn.fill{background:linear-gradient(110deg,#e8739c 35%,#f7a9c6 50%,#e8739c 65%) 0 0/250% 100%;border-color:#e8739c;animation:sheen 2.6s linear infinite}
-h1{background:linear-gradient(110deg,#d95a87 30%,#f6a3c3 45%,#fff0f6 50%,#f6a3c3 55%,#d95a87 70%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #fff) drop-shadow(0 0 10px #f3aeca);padding:0 8px;animation:sheen 3.6s linear infinite}
-@keyframes sheen{from{background-position:100% 0}to{background-position:-66.6% 0}}
-#lucky{background:#a94a70e6}
-.bling{position:fixed;z-index:6;pointer-events:none;color:#fff;text-shadow:0 0 5px #f3669a,0 0 12px #f498bf;animation:twinkle 2s ease-in-out infinite}
-.pop{position:fixed;z-index:10;pointer-events:none;color:#fff;text-shadow:0 0 6px #f3669a;animation:burst .7s ease-out forwards}
-@keyframes burst{to{translate:var(--x) var(--y);opacity:0;rotate:180deg}}
-@media (prefers-reduced-motion:reduce){.bling,.pop,.avatar i,.menu a,.btn.fill,h1{animation:none!important}.pop{display:none}}
-/ ===== giấy trắng kẻ hồng + lề ===== /
-body.note{
---le:max(28px, calc(50% - 368px)); / vị trí đường lề /
-background-color:#fff;
-background-image:
-linear-gradient(90deg,
-transparent var(--le),
-#ee8fb0 var(--le) calc(var(--le) + 1.5px),
-transparent calc(var(--le) + 1.5px)),
-repeating-linear-gradient(
-transparent 0 27px,
-#f7c6d8 27px 28px);
-}
-/ đẩy nội dung qua phải để không đè lên lề /
-body.note #home,
-body.note #foot{padding-left:44px}
-/ ===== xanh lá pastel ===== */
+  /* ===== hồng pastel + bling ===== */
+  :root{--pale:#fdf0f5;--blush:#f9dbe5;--pink:#f5b8d0;--rose:#d95a87;--deep:#7a3552}
+  body{background:linear-gradient(180deg,#f9d5e1,#fdeef4 45%,#fbe0ea) fixed}
+  body.note{background:#fbe2eb repeating-linear-gradient(transparent 0 26px,#fff 26px 29px)}
+  .card,.card:nth-child(n){border-color:var(--blush);box-shadow:0 6px 20px #d95a8730}
+  .pic{background:var(--blush)}
+  .tape{background:#f3aecab3}
+  .menu a{background:linear-gradient(110deg,#fff 35%,#ffe3ee 50%,#fff 65%) 0 0/250% 100%;box-shadow:0 8px 22px #f3669a40,inset 0 0 0 3px #fff;animation:sheen 3.2s linear infinite}
+  .btn.fill{background:linear-gradient(110deg,#e8739c 35%,#f7a9c6 50%,#e8739c 65%) 0 0/250% 100%;border-color:#e8739c;animation:sheen 2.6s linear infinite}
+  h1{background:linear-gradient(110deg,#d95a87 30%,#f6a3c3 45%,#fff0f6 50%,#f6a3c3 55%,#d95a87 70%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #fff) drop-shadow(0 0 10px #f3aeca);padding:0 8px;animation:sheen 3.6s linear infinite}
+  @keyframes sheen{from{background-position:100% 0}to{background-position:-66.6% 0}}
+  #lucky{background:#a94a70e6}
+  .bling{position:fixed;z-index:6;pointer-events:none;color:#fff;text-shadow:0 0 5px #f3669a,0 0 12px #f498bf;animation:twinkle 2s ease-in-out infinite}
+  .pop{position:fixed;z-index:10;pointer-events:none;color:#fff;text-shadow:0 0 6px #f3669a;animation:burst .7s ease-out forwards}
+  @keyframes burst{to{translate:var(--x) var(--y);opacity:0;rotate:180deg}}
+  @media (prefers-reduced-motion:reduce){.bling,.pop,.avatar i,.menu a,.btn.fill,h1{animation:none!important}.pop{display:none}}
+  /* ===== giấy trắng kẻ hồng + lề ===== */
+  body.note{
+    --le:max(28px, calc(50% - 368px)); /* vị trí đường lề */
+    background-color:#fff;
+    background-image:
+      linear-gradient(90deg,
+        transparent var(--le),
+        #ee8fb0 var(--le) calc(var(--le) + 1.5px),
+        transparent calc(var(--le) + 1.5px)),
+      repeating-linear-gradient(
+        transparent 0 27px,
+        #f7c6d8 27px 28px);
+  }
+  /* đẩy nội dung qua phải để không đè lên lề */
+  body.note #home,
+  body.note #foot{padding-left:44px}
+/* ===== xanh lá pastel ===== */
 :root{--pale:#f1f9f2;--blush:#dcf0df;--pink:#b5dcbc;--rose:#4a9464;--deep:#2f5a41}
 body{background-image:linear-gradient(180deg,#d9efdd,#f2faf3 45%,#e3f3e5)}
 body.note{
-background-image:
-linear-gradient(90deg,transparent var(--le),#8cc79a var(--le) calc(var(--le) + 1.5px),transparent calc(var(--le) + 1.5px)),
-repeating-linear-gradient(transparent 0 27px,#cbe7d0 27px 28px);
+  background-image:
+    linear-gradient(90deg,transparent var(--le),#8cc79a var(--le) calc(var(--le) + 1.5px),transparent calc(var(--le) + 1.5px)),
+    repeating-linear-gradient(transparent 0 27px,#cbe7d0 27px 28px);
 }
 #lucky{background:#3f6e50e6}
 .tape{background:#a9d8b3b3}
@@ -205,230 +207,230 @@ h1{background-image:linear-gradient(110deg,#4a9464 30%,#9fd3ad 45%,#f1fbf3 50%,#
 </head>
 <body>
 <section id="menu" class="page">
-<header><h1>Đuổi Theo Mùa Hạ</h1><p class="slogan">Tỉnh giấc tan mộng,<br>người bên gối đã không còn<br><small>- Phán Duyệt Tây -</small></p></header>
-<div class="avatar">
-<img src="avatar.jpg" alt="Ảnh đại diện">
-<img class="frame" src="frame.png" alt="">
-<i style="left:2%;top:12%">✦</i><i style="right:0;top:26%;animation-delay:-.5s">✧</i><i style="left:-2%;bottom:20%;animation-delay:-.9s">✧</i><i style="right:6%;bottom:4%;animation-delay:-.3s">✦</i>
-</div>
-<nav class="menu">
-<a href="#nha-tre">Sổ tay bạn trai<small>(Tổng hợp char)</small></a>
-<a href="#commission">Commission</a>
-<a href="#nen-tang">Các nền tảng Kazn dùng</a>
-</nav>
+  <header><h1>Đuổi Theo Mùa Hạ</h1><p class="slogan">Tỉnh giấc tan mộng,<br>người bên gối đã không còn<br><small>- Phán Duyệt Tây -</small></p></header>
+  <div class="avatar">
+    <img src="avatar.jpg" alt="Ảnh đại diện">
+    <img class="frame" src="frame.png" alt="">
+    <i style="left:2%;top:12%">✦</i><i style="right:0;top:26%;animation-delay:-.5s">✧</i><i style="left:-2%;bottom:20%;animation-delay:-.9s">✧</i><i style="right:6%;bottom:4%;animation-delay:-.3s">✦</i>
+  </div>
+  <nav class="menu">
+    <a href="#nha-tre">Sổ tay bạn trai<small>(Tổng hợp char)</small></a>
+    <a href="#commission">Commission</a>
+    <a href="#nen-tang">Các nền tảng Kazn dùng</a>
+  </nav>
 </section>
 
 <section id="commission" class="page" hidden>
-<div class="top"><h2>Commission</h2><a class="back" href="#">← Quay lại</a></div>
-<div class="panel">
-<h3>BẢNG GIÁ:</h3>
-<p>୨ৎ Char lẻ cơ bản: 70.000₫ - 100.000₫</p>
-<p>୨ৎ Char lẻ nâng cao: 90.000₫ - 120.000₫</p>
-<p>୨ৎ Hỗ trợ thêm plot: 15.000₫ (tùy chọn)</p>
-<p>୨ৎ NPC: 5.000₫ / 1 NPC (nếu đã vượt quá 4 NPC có sẵn)</p>
-<div class="divider">────୨ৎ────</div>
-<h3>QUY ĐỊNH:</h3>
-<p>୨ৎ Không nhận OPW, NP</p>
-<p>୨ৎ Cọc trước 50% hoặc ckf</p>
-<p>୨ৎ Hỗ trợ chỉnh sửa không giới hạn trong vòng 24h</p>
-<p>୨ৎ Thời gian nhận char từ 7-14 ngày</p>
-<p>୨ৎ Trễ deadline quá 1 tuần = mất cọc / từ chối gdich</p>
-<p>୨ৎ Phụ thu thêm 20% - 50% khi muốn nhận char sớm</p>
-</div>
+  <div class="top"><h2>Commission</h2><a class="back" href="#">← Quay lại</a></div>
+  <div class="panel">
+    <h3>BẢNG GIÁ:</h3>
+    <p>୨ৎ Char lẻ cơ bản: 70.000₫ - 100.000₫</p>
+    <p>୨ৎ Char lẻ nâng cao: 90.000₫ - 120.000₫</p>
+    <p>୨ৎ Hỗ trợ thêm plot: 15.000₫ (tùy chọn)</p>
+    <p>୨ৎ NPC: 5.000₫ / 1 NPC (nếu đã vượt quá 4 NPC có sẵn)</p>
+    <div class="divider">────୨ৎ────</div>
+    <h3>QUY ĐỊNH:</h3>
+    <p>୨ৎ Không nhận OPW, NP</p>
+    <p>୨ৎ Cọc trước 50% hoặc ckf</p>
+    <p>୨ৎ Hỗ trợ chỉnh sửa không giới hạn trong vòng 24h</p>
+    <p>୨ৎ Thời gian nhận char từ 7-14 ngày</p>
+    <p>୨ৎ Trễ deadline quá 1 tuần = mất cọc / từ chối gdich</p>
+    <p>୨ৎ Phụ thu thêm 20% - 50% khi muốn nhận char sớm</p>
+  </div>
 </section>
 
 <section id="nen-tang" class="page" hidden>
-<div class="top"><h2>Các nền tảng Kazn dùng</h2><a class="back" href="#">← Quay lại</a></div>
-<div class="panel">
-<h3>Tiktok</h3>
-<p><a href="https://www.tiktok.com/@yorr_oldlov?_r=1&_t=ZS-9CbH6pBw3xy" target="_blank" rel="noopener">@yorr_oldlov</a></p>
-</div>
-<div class="panel">
-<h3>Dokichat</h3>
-<p>UID: 597611260</p>
-<p>Tên acc: Lười nhưng siêng</p>
-</div>
-<div class="panel"><h3>Google AI Studio</h3></div>
+  <div class="top"><h2>Các nền tảng Kazn dùng</h2><a class="back" href="#">← Quay lại</a></div>
+  <div class="panel">
+    <h3>Tiktok</h3>
+    <p><a href="https://www.tiktok.com/@yorr_oldlov?_r=1&amp;_t=ZS-9CbH6pBw3xy" target="_blank" rel="noopener">@yorr_oldlov</a></p>
+  </div>
+  <div class="panel">
+    <h3>Dokichat</h3>
+    <p>UID: 597611260</p>
+    <p>Tên acc: Lười nhưng siêng</p>
+  </div>
+  <div class="panel"><h3>Google AI Studio</h3></div>
 </section>
 
 <div id="lucky" role="dialog" aria-modal="true" aria-label="Máy quay may mắn" hidden>
-<div class="machine" id="machine">
-<div class="gacha">
-<div class="cap"></div>
-<div class="globe" id="globe" aria-hidden="true"></div>
-<div class="base">
-<button id="spin" class="knob" aria-label="Vặn núm để quay"></button>
-<i class="spark" style="left:36px;top:14px">✦</i>
-<i class="spark" style="right:34px;top:30px;animation-delay:-.4s">✧</i>
-<i class="spark" style="left:44px;top:76px;animation-delay:-.7s">✧</i>
-<i class="spark" style="right:44px;top:80px;animation-delay:-.2s">✦</i>
-<div class="chute"><div class="ball" id="prize"></div></div>
-</div>
-</div>
-<p class="hint" id="hint">✨ Bấm vào núm vặn để quay ✨</p>
-<div class="panel-lucky">
-<div class="reel" id="reel"><div id="rEmoji">🎀</div><div id="rName">Vặn núm đi nè</div></div>
-<p id="rMsg" aria-live="polite"></p>
-<button id="meet" class="btn fill" hidden>Kết nối với bạn nhỏ ♡</button>
-<button id="luckyClose" class="btn">Đóng</button>
-</div>
-</div>
+  <div class="machine" id="machine">
+    <div class="gacha">
+      <div class="cap"></div>
+      <div class="globe" id="globe" aria-hidden="true"></div>
+      <div class="base">
+        <button id="spin" class="knob" aria-label="Vặn núm để quay"></button>
+        <i class="spark" style="left:36px;top:14px">✦</i>
+        <i class="spark" style="right:34px;top:30px;animation-delay:-.4s">✧</i>
+        <i class="spark" style="left:44px;top:76px;animation-delay:-.7s">✧</i>
+        <i class="spark" style="right:44px;top:80px;animation-delay:-.2s">✦</i>
+        <div class="chute"><div class="ball" id="prize"></div></div>
+      </div>
+    </div>
+    <p class="hint" id="hint">✨ Bấm vào núm vặn để quay ✨</p>
+    <div class="panel-lucky">
+      <div class="reel" id="reel"><div id="rEmoji">🎀</div><div id="rName">Vặn núm đi nè</div></div>
+      <p id="rMsg" aria-live="polite"></p>
+      <button id="meet" class="btn fill" hidden>Kết nối với bạn nhỏ ♡</button>
+      <button id="luckyClose" class="btn">Đóng</button>
+    </div>
+  </div>
 </div>
 
 <div id="loader" role="status" hidden>
-<div id="loadText">Đợi web load một chút nhé ♡</div>
-<div class="bar"><div id="fill"></div></div>
-<div class="hearts" aria-hidden="true"><span style="animation-delay:0.00s">♡</span><span style="animation-delay:0.12s">♡</span><span style="animation-delay:0.24s">♡</span><span style="animation-delay:0.36s">♡</span><span style="animation-delay:0.48s">♡</span><span style="animation-delay:0.60s">♡</span><span style="animation-delay:0.72s">♡</span></div>
+  <div id="loadText">Đợi web load một chút nhé ♡</div>
+  <div class="bar"><div id="fill"></div></div>
+  <div class="hearts" aria-hidden="true"><span style="animation-delay:0.00s">♡</span><span style="animation-delay:0.12s">♡</span><span style="animation-delay:0.24s">♡</span><span style="animation-delay:0.36s">♡</span><span style="animation-delay:0.48s">♡</span><span style="animation-delay:0.60s">♡</span><span style="animation-delay:0.72s">♡</span></div>
 </div>
 
 <main id="home" hidden>
-<div class="top"><h2>Sổ tay bạn trai<small>(Tổng hợp char)</small></h2><a class="back" href="#">← Quay lại</a></div>
-<button id="luckyOpen" class="btn">🎰 Hôm nay chơi với bạn nhỏ nào nhỉ?</button>
-<input id="search" type="search" placeholder="🔍 Tìm theo tên hoặc tag...">
-<div id="filters" class="tags"></div>
-<div id="grid"></div>
-<p id="empty" hidden>Chưa thấy em nào khớp hết.</p>
+  <div class="top"><h2>Sổ tay bạn trai<small>(Tổng hợp char)</small></h2><a class="back" href="#">← Quay lại</a></div>
+  <button id="luckyOpen" class="btn">🎰 Hôm nay chơi với bạn nhỏ nào nhỉ?</button>
+  <input id="search" type="search" placeholder="🔍 Tìm theo tên hoặc tag...">
+  <div id="filters" class="tags"></div>
+  <div id="grid"></div>
+  <p id="empty" hidden>Chưa thấy em nào khớp hết.</p>
 </main>
 <footer id="foot" hidden>Vui lòng không repost, chỉnh sửa hay nhận OC làm của mình.</footer>
 
 <article id="room" hidden>
-<div class="top">
-<h2 id="dName"></h2>
-<a class="back" href="#nha-tre">← Quay lại</a>
-</div>
-<div class="tags" id="dTags"></div>
-<p id="dDesc"></p>
-<a id="dChat" class="btn fill" target="_blank" rel="noopener">Bắt đầu hẹn hò</a>
+  <div class="top">
+    <h2 id="dName"></h2>
+    <a class="back" href="#nha-tre">← Quay lại</a>
+  </div>
+  <div class="tags" id="dTags"></div>
+  <p id="dDesc"></p>
+  <a id="dChat" class="btn fill" target="_blank" rel="noopener">Bắt đầu hẹn hò</a>
 
-<section id="box">
-<h2>💌 Hòm thư</h2>
-<p>Feedback và góp ý cho Kazn ở đây nha ♡</p>
-<a class="btn" href="https://ngl.link/kazn_bel/pix?pts=1" target="_blank" rel="noopener">Gửi thư</a>
-</section>
-<p class="thanks">— Cảm ơn bạn đã ghé thăm nhà của Kazn ♡ —</p>
+  <section id="box">
+    <h2>💌 Hòm thư</h2>
+    <p>Feedback và góp ý cho Kazn ở đây nha ♡</p>
+    <a class="btn" href="https://ngl.link/kazn_bel/pix?pts=1" target="_blank" rel="noopener">Gửi thư</a>
+  </section>
+  <p class="thanks">— Cảm ơn bạn đã ghé thăm nhà của Kazn ♡ —</p>
 </article>
 
 <script>
 // ====== CHỈ CẦN SỬA PHẦN NÀY ======
 const CHARS = [
-{
-id: "pham-gia-vy",
-name: "Phạm Gia Vỹ",
-emoji: "🐶",
-isNew: true, // gắn nhãn Mới nhất
-tags: ["Hồng hài nhi", "Người hầu", "Hiện đại", "Người yêu qua mạng", "Cún con", "NSFW"],
-desc: "",
-image: "vy.jpg",
-link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221eoe5y7Pg5vQx2LpO_UrBPcyH19aDGy41%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
-},
-{
-id: "luu-ky-vu",
-name: "Lưu Kỳ Vũ",
-emoji: "📚",
-tags: ["Người yêu cũ", "Giảng viên đại học", "Cưng chiều", "Trai bò sữa", "Vó tu", "Hiện đại", "NSFW"],
-desc: "",
-image: "vu.jpg",
-link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2214GG4L2B_pxx5pDP33fptN0XR4A6_ngnK%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
-},
-{
-id: "hua-chau-luan",
-name: "Hứa Châu Luân",
-emoji: "🐱",
-tags: ["Mèo yêu", "Hôn nhân hợp đồng", "Bướng", "Hiểu lầm", "Ngọt sủng", "Hiện đại", "NSFW"],
-desc: "",
-image: "luan.jpg",
-link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221oIeO3cGvhmBYwNluvfzDgwJvp4XC1QLn%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
-},
-{
-id: "lam-phuc-minh", // mã riêng cho hộp bình luận, đừng đổi sau khi đăng
-name: "Lâm Phúc Minh",
-emoji: "🌻",
-tags: ["Cún con", "Khiếm thính", "Chữa lành", "Bạn trai qua mạng", "Hiện đại", "NSFW"],
-desc: "", // giới thiệu về char
-image: "minh.jpg",
-link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221l7tK7hIZSF0ccJK5kQTiMpMZk6SZp9hx%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
-},
-{
-id: "tu-van-an",
-name: "Từ Vân An",
-emoji: "🪷",
-tags: ["Hòa thượng", "Ngược tâm", "Chinh phục", "Máy dập", "NSFW"],
-desc: "",
-image: "an.jpg",
-link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221kxGg9fiH7eA9glNS0x4hZ9OMyPKLes31%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
-},
-{
-id: "tieu-vien-thanh",
-name: "Tiêu Viễn Thanh",
-emoji: "🤓",
-tags: ["Nerd boy", "Ngoan", "Nhút nhát", "TXVT đại học", "Hiện đại", "NSFW"],
-desc: "",
-image: "thanh.jpg",
-link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221YShzD8Vdb1GFkVOAeCEHK6ZnAIdGcbA8%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
-},
-{
-id: "tri-tinh-viet",
-name: "Trì Tinh Việt",
-emoji: "🧸",
-tags: ["Thanh mai trúc mã", "Độc miệng", "Cưng chiều", "Cún lớn", "TXVT đại học", "Hiện đại", "NSFW"],
-desc: "",
-image: "viet.jpg",
-link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221y6MPA7kXcLb-Jci0RD0nZKvJdR0JKx6E%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
-},
-{
-id: "tan-da-bach",
-name: "Tần Dã Bạch",
-emoji: "✈️",
-tags: ["Người yêu cũ", "Thiên kim giả", "Thiếu gia thật", "Ngược nhẹ", "Cún tâm cơ", "Hiện đại", "NSFW"],
-desc: "",
-image: "bach.jpg",
-link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221ED2PjE_gp2CKdABVTejCuTA5TLGPQ01M%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
-},
-{
-id: "giang-canh-nghieu",
-name: "Giang Cảnh Nghiêu",
-emoji: "❤️‍🩹",
-tags: ["Ngược", "Hối hận", "BLHĐ", "Cún con", "Chữa lành", "Hiện đại", "NSFW"],
-desc: "",
-image: "nghieu.jpg",
-link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221iVTa4VZ5G5f3n0-YKlMNpV45R6zPY1ue%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
-},
-{
-id: "yen-hoai-tu",
-name: "Yến Hoài Tự",
-emoji: "🐈",
-tags: ["Lưu manh", "Cún hư", "Hàng xóm", "HLV bơi", "Hiện đại", "NSFW"],
-desc: "",
-image: "tu.jpg",
-link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221aQhpmSP8fRWBZGsraeprYHywKuWP6WM2%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
-},
-{
-id: "bac-nghien-tu",
-name: "Bạc Nghiễn Tư",
-emoji: "💵",
-tags: ["Ngoại quốc", "Sếp", "Giả người yêu", "Cún lớn", "Tâm cơ", "Hiện đại", "NSFW"],
-desc: "",
-image: "nghientu.jpg",
-link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2214djBUUJAqfGJ84RjkmLnwYxtAUBVh1n6%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
-},
-{
-id: "chu-thoi-dien",
-name: "Chu Thời Diên",
-emoji: "🚓",
-tags: ["Ngược", "Người yêu cũ", "Trùng sinh", "Chữa lành", "Cưng chiều", "Hiện đại"],
-desc: "",
-image: "dien.jpg",
-link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2210hcu6tYmgNiuZbv7Vzzp78k9en997FmR%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
-},
+  {
+    id: "pham-gia-vy",
+    name: "Phạm Gia Vỹ",
+    emoji: "🐶",
+    isNew: true,   // gắn nhãn Mới nhất
+    tags: ["Hồng hài nhi", "Người hầu", "Hiện đại", "Người yêu qua mạng", "Cún con", "NSFW"],
+    desc: "",
+    image: "vy.jpg",
+    link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221eoe5y7Pg5vQx2LpO_UrBPcyH19aDGy41%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+  },
+  {
+    id: "luu-ky-vu",
+    name: "Lưu Kỳ Vũ",
+    emoji: "📚",
+    tags: ["Người yêu cũ", "Giảng viên đại học", "Cưng chiều", "Trai bò sữa", "Vó tu", "Hiện đại", "NSFW"],
+    desc: "",
+    image: "vu.jpg",
+    link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2214GG4L2B_pxx5pDP33fptN0XR4A6_ngnK%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+  },
+  {
+    id: "hua-chau-luan",
+    name: "Hứa Châu Luân",
+    emoji: "🐱",
+    tags: ["Mèo yêu", "Hôn nhân hợp đồng", "Bướng", "Hiểu lầm", "Ngọt sủng", "Hiện đại", "NSFW"],
+    desc: "",
+    image: "luan.jpg",
+    link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221oIeO3cGvhmBYwNluvfzDgwJvp4XC1QLn%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+  },
+  {
+    id: "lam-phuc-minh",   // mã riêng cho hộp bình luận, đừng đổi sau khi đăng
+    name: "Lâm Phúc Minh",
+    emoji: "🌻",
+    tags: ["Cún con", "Khiếm thính", "Chữa lành", "Bạn trai qua mạng", "Hiện đại", "NSFW"],
+    desc: "",      // giới thiệu về char
+    image: "minh.jpg",
+    link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221l7tK7hIZSF0ccJK5kQTiMpMZk6SZp9hx%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+  },
+  {
+    id: "tu-van-an",
+    name: "Từ Vân An",
+    emoji: "🪷",
+    tags: ["Hòa thượng", "Ngược tâm", "Chinh phục", "Máy dập", "NSFW"],
+    desc: "",
+    image: "an.jpg",
+    link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221kxGg9fiH7eA9glNS0x4hZ9OMyPKLes31%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+  },
+  {
+    id: "tieu-vien-thanh",
+    name: "Tiêu Viễn Thanh",
+    emoji: "🤓",
+    tags: ["Nerd boy", "Ngoan", "Nhút nhát", "TXVT đại học", "Hiện đại", "NSFW"],
+    desc: "",
+    image: "thanh.jpg",
+    link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221YShzD8Vdb1GFkVOAeCEHK6ZnAIdGcbA8%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+  },
+  {
+    id: "tri-tinh-viet",
+    name: "Trì Tinh Việt",
+    emoji: "🧸",
+    tags: ["Thanh mai trúc mã", "Độc miệng", "Cưng chiều", "Cún lớn", "TXVT đại học", "Hiện đại", "NSFW"],
+    desc: "",
+    image: "viet.jpg",
+    link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221y6MPA7kXcLb-Jci0RD0nZKvJdR0JKx6E%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+  },
+  {
+    id: "tan-da-bach",
+    name: "Tần Dã Bạch",
+    emoji: "✈️",
+    tags: ["Người yêu cũ", "Thiên kim giả", "Thiếu gia thật", "Ngược nhẹ", "Cún tâm cơ", "Hiện đại", "NSFW"],
+    desc: "",
+    image: "bach.jpg",
+    link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221ED2PjE_gp2CKdABVTejCuTA5TLGPQ01M%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+  },
+  {
+    id: "giang-canh-nghieu",
+    name: "Giang Cảnh Nghiêu",
+    emoji: "❤️‍🩹",
+    tags: ["Ngược", "Hối hận", "BLHĐ", "Cún con", "Chữa lành", "Hiện đại", "NSFW"],
+    desc: "",
+    image: "nghieu.jpg",
+    link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221iVTa4VZ5G5f3n0-YKlMNpV45R6zPY1ue%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+  },
+  {
+    id: "yen-hoai-tu",
+    name: "Yến Hoài Tự",
+    emoji: "🐈",
+    tags: ["Lưu manh", "Cún hư", "Hàng xóm", "HLV bơi", "Hiện đại", "NSFW"],
+    desc: "",
+    image: "tu.jpg",
+    link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221aQhpmSP8fRWBZGsraeprYHywKuWP6WM2%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+  },
+  {
+    id: "bac-nghien-tu",
+    name: "Bạc Nghiễn Tư",
+    emoji: "💵",
+    tags: ["Ngoại quốc", "Sếp", "Giả người yêu", "Cún lớn", "Tâm cơ", "Hiện đại", "NSFW"],
+    desc: "",
+    image: "nghientu.jpg",
+    link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2214djBUUJAqfGJ84RjkmLnwYxtAUBVh1n6%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+  },
+  {
+    id: "chu-thoi-dien",
+    name: "Chu Thời Diên",
+    emoji: "🚓",
+    tags: ["Ngược", "Người yêu cũ", "Trùng sinh", "Chữa lành", "Cưng chiều", "Hiện đại"],
+    desc: "",
+    image: "dien.jpg",
+    link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2210hcu6tYmgNiuZbv7Vzzp78k9en997FmR%22%5D,%22action%22:%22open%22,%22userId%22:%22107904357513350893323%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing"
+  },
 ];
 // ==================================
-const $` = id => document.getElementById(id);
+const $ = id => document.getElementById(id);
 
 function make(type, cls, text){
-const e = document.createElement(type);
-if (cls) e.className = cls;
-if (text) e.textContent = text;
-return e;
+  const e = document.createElement(type);
+  if (cls) e.className = cls;
+  if (text) e.textContent = text;
+  return e;
 }
 const chips = tags => tags.map(t => make("span", t === "NSFW" ? "adult" : "", t));
 
@@ -436,21 +438,25 @@ let listScroll = 0;
 const PAGES = { "": "menu", "#nha-tre": "home", "#commission": "commission", "#nen-tang": "nen-tang" };
 // Mỗi mục, mỗi char có địa chỉ riêng: trang.html#ma
 function route(){
-const c = CHARS.find(x => "#" + x.id === location.hash);
-if (c && c.tags.includes("NSFW") && !confirm("Nội dung 18+. Bạn đã đủ 18 tuổi chưa?")){
-history.replaceState(null, "", "#nha-tre");
-return route();
-}
-const page = c ? "room" : PAGES[location.hash] || "menu";
-const fromRoom = !$("room").hidden; if (c && !$("home").hidden) listScroll = scrollY;
-for (const id of ["menu", "home", "commission", "nen-tang", "room"]) $(id).hidden = id !== page; $("foot").hidden = page !== "home";
-document.body.classList.toggle("note", page === "home");
-setTimeout(() => scrollTo(0, page === "home" && fromRoom ? listScroll : 0));
-document.title = c ? c.name : "Đuổi Theo Mùa Hạ";
-if (!c) return;
-$("dName").textContent = c.name + " " + c.emoji; $("dTags").replaceChildren(...chips(c.tags));
-$("dDesc").textContent = c.desc; $("dDesc").hidden = !c.desc;
-`$("dChat").href = c.link;
+  const c = CHARS.find(x => "#" + x.id === location.hash);
+  if (c && c.tags.includes("NSFW") && !confirm("Nội dung 18+. Bạn đã đủ 18 tuổi chưa?")){
+    history.replaceState(null, "", "#nha-tre");
+    return route();
+  }
+  const page = c ? "room" : PAGES[location.hash] || "menu";
+  const fromRoom = !$("room").hidden;
+  if (c && !$("home").hidden) listScroll = scrollY;
+  for (const id of ["menu", "home", "commission", "nen-tang", "room"]) $(id).hidden = id !== page;
+  $("foot").hidden = page !== "home";
+  document.body.classList.toggle("note", page === "home");
+  setTimeout(() => scrollTo(0, page === "home" && fromRoom ? listScroll : 0));
+  document.title = c ? c.name : "Đuổi Theo Mùa Hạ";
+  if (!c) return;
+  $("dName").textContent = c.name + " " + c.emoji;
+  $("dTags").replaceChildren(...chips(c.tags));
+  $("dDesc").textContent = c.desc;
+  $("dDesc").hidden = !c.desc;
+  $("dChat").href = c.link;
 
 }
 
@@ -459,245 +465,159 @@ const plain = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, 
 const picked = new Set();
 
 function makeCard(c){
-const card = make("button", "card");
-const pic = make("div", "pic", c.image ? "" : c.emoji);
-if (c.image){ const img = make("img"); img.src = c.image; img.alt = c.name; img.onerror = () => pic.textContent = c.emoji; pic.append(img); }
-const tags = make("div", "tags");
-tags.append(...chips(c.tags));
-card.append(pic, make("b", "", c.name + " " + c.emoji), tags);
-card.append(make("span", "tape"));
-if (c.isNew) card.append(make("span", "new", "Mới nhất"));
-card.onclick = () => location.hash = c.id;
-return card;
+  const card = make("button", "card");
+  const pic = make("div", "pic", c.image ? "" : c.emoji);
+  if (c.image){ const img = make("img"); img.src = c.image; img.alt = c.name; img.onerror = () => pic.textContent = c.emoji; pic.append(img); }
+  const tags = make("div", "tags");
+  tags.append(...chips(c.tags));
+  card.append(pic, make("b", "", c.name + " " + c.emoji), tags);
+  card.append(make("span", "tape"));
+  if (c.isNew) card.append(make("span", "new", "Mới nhất"));
+  card.onclick = () => location.hash = c.id;
+  return card;
 }
 
 function render(){
-const q = plain( ("grid").replaceChildren(...list.map(makeCard));
-$`("empty").hidden = list.length > 0;
+  const q = plain($("search").value.trim());
+  const list = CHARS.filter(c =>
+    plain([c.name, ...c.tags].join(" | ")).includes(q) &&
+    [...picked].every(t => c.tags.includes(t)));
+  $("grid").replaceChildren(...list.map(makeCard));
+  $("empty").hidden = list.length > 0;
 }
 
 // hiện sẵn SHOWN tag, còn lại nằm trong nút "Tất cả"
 const SHOWN = 6;
 let expanded = false;
 const tagBtns = [...new Set(CHARS.flatMap(c => c.tags))].map(t => {
-const b = make("button", "", t);
-b.onclick = () => {
-picked.has(t) ? picked.delete(t) : picked.add(t);
-b.classList.toggle("on", picked.has(t));
-drawTags();
-render();
-};
-return b;
+  const b = make("button", "", t);
+  b.onclick = () => {
+    picked.has(t) ? picked.delete(t) : picked.add(t);
+    b.classList.toggle("on", picked.has(t));
+    drawTags();
+    render();
+  };
+  return b;
 });
 const allBtn = make("button", "", "");
 allBtn.onclick = () => { expanded = !expanded; drawTags(); };
 function drawTags(){
-// tag đang chọn thì vẫn hiện dù đã thu gọn
-tagBtns.forEach((b, i) => b.hidden = !expanded && i >= SHOWN && !picked.has(b.textContent));
-allBtn.textContent = expanded ? "Thu gọn ▴" : "Tất cả ▾";
-allBtn.hidden = tagBtns.length <= SHOWN;
+  // tag đang chọn thì vẫn hiện dù đã thu gọn
+  tagBtns.forEach((b, i) => b.hidden = !expanded && i >= SHOWN && !picked.has(b.textContent));
+  allBtn.textContent = expanded ? "Thu gọn ▴" : "Tất cả ▾";
+  allBtn.hidden = tagBtns.length <= SHOWN;
 }
-$("filters").append(...tagBtns, allBtn); drawTags(); $("search").oninput = render;
+$("filters").append(...tagBtns, allBtn);
+drawTags();
+$("search").oninput = render;
 render();
 // bấm 1 trong 3 mục thì hiện thanh load rồi mới vào
 for (const a of document.querySelectorAll(".menu a")) a.onclick = e => {
-e.preventDefault();
-$("loader").classList.add("run"); $("loader").hidden = false;
-setTimeout(() => {
-location.hash = a.getAttribute("href");
-setTimeout(() => { $("loader").hidden = true; $("loader").classList.remove("run"); }, 50);
-}, 1900);
+  e.preventDefault();
+  $("loader").classList.add("run");
+  $("loader").hidden = false;
+  setTimeout(() => {
+    location.hash = a.getAttribute("href");
+    setTimeout(() => { $("loader").hidden = true; $("loader").classList.remove("run"); }, 50);
+  }, 1900);
 };
 // ===== máy quay may mắn =====
 let winner = null, spinTimer = null;
 const COLORS = ["#a8d8b3","#dcf0df","#c9b6ff","#ffe29a","#b5e3d0"];
 // mỗi char là một viên trong lồng kính
 [[18,132],[62,146],[108,142],[148,124],[36,98],[84,108],[126,94],[8,88],[62,70],[108,56],[150,78],[30,66]].forEach(([x,y],i) => {
-const c = CHARS[i % CHARS.length], b = make("div", "ball", c.emoji);
-b.style.cssText = left:${x}px;top: {COLORS[i % COLORS.length]};--x: {-20 - i * 7 % 60}px;animation-delay:- ("globe").append(b);
+  const c = CHARS[i % CHARS.length], b = make("div", "ball", c.emoji);
+  b.style.cssText = `left:${x}px;top:${y}px;background:${COLORS[i % COLORS.length]};--x:${(i % 2 ? -1 : 1) * (18 + i * 3)}px;--y:${-20 - i * 7 % 60}px;animation-delay:-${i * .13}s`;
+  $("globe").append(b);
 });
-function show(c){  ("rName").textContent = c.name; }
+function show(c){ $("rEmoji").textContent = c.emoji; $("rName").textContent = c.name; }
 function closeLucky(){
-clearTimeout(spinTimer);
-latex
-("lucky").hidden = true; document.querySelectorAll(".confetti").forEach(e =&gt; e.remove()); } function celebrate(){ for (let i = 0; i &lt; 40; i++){ const e = make("span", "confetti", ["♡","✿","✦","🎉"][i % 4]); e.style.left = Math.random() * 100 + "%"; e.style.animationDelay = Math.random() + "s"; e.onanimationend = () =&gt; e.remove(); 
-
-("lucky").append(e);
+  clearTimeout(spinTimer);
+  $("lucky").hidden = true;
+  document.querySelectorAll(".confetti").forEach(e => e.remove());
 }
+function celebrate(){
+  for (let i = 0; i < 40; i++){
+    const e = make("span", "confetti", ["♡","✿","✦","🎉"][i % 4]);
+    e.style.left = Math.random() * 100 + "%";
+    e.style.animationDelay = Math.random() + "s";
+    e.onanimationend = () => e.remove();
+    $("lucky").append(e);
+  }
 }
-latex
-("luckyOpen").onclick = () =&gt; { 
-
-("lucky").hidden = false;
- ("rName").textContent = "Vặn núm đi nè";
- ("hint").textContent = "✨ Bấm vào núm vặn để quay ✨";
- ("meet").hidden = true;
-latex
-("machine").classList.remove("spinning", "done"); }; 
-
-("spin").onclick = () => {
-// không trùng em vừa ra
-const pool = CHARS.filter(c => c !== winner);
-winner = pool[Math.floor(Math.random() * pool.length)];
- ("meet").hidden = true;
- ("reel").classList.remove("win");
- ("machine").classList.add("spinning");
-let step = 0;
-(function tick(){
-if (++step < 28){
-show(CHARS[step % CHARS.length]);
-spinTimer = setTimeout(tick, 50 + step * step / 2);
-return;
-}
-show(winner);
- ("prize").textContent = winner.emoji;
- ("machine").classList.add("done");
- ("rMsg").textContent = "Hôm nay bạn sẽ đi chơi cùng " + winner.name + " đó !!!";
- ("spin").disabled = false;
-latex
-("meet").hidden = false; celebrate(); })(); }; 
-
-("meet").onclick = () => {
-const c = winner;
-closeLucky();
- ("loader").classList.add("run");
-latex
-("loader").hidden = false; setTimeout(() =&gt; { 
-
-("loader").hidden = true;
- ("loadText").textContent = "Đợi web load một chút nhé ♡";
-location.hash = c.id;
-}, 1900);
+$("luckyOpen").onclick = () => {
+  $("lucky").hidden = false;
+  $("rEmoji").textContent = "🎀";
+  $("rName").textContent = "Vặn núm đi nè";
+  $("rMsg").textContent = "";
+  $("hint").textContent = "✨ Bấm vào núm vặn để quay ✨";
+  $("spin").disabled = false;
+  $("meet").hidden = true;
+  $("machine").classList.remove("spinning", "done");
 };
-$`("luckyClose").onclick = closeLucky;
+$("spin").onclick = () => {
+  // không trùng em vừa ra
+  const pool = CHARS.filter(c => c !== winner);
+  winner = pool[Math.floor(Math.random() * pool.length)];
+  $("spin").disabled = true;
+  $("meet").hidden = true;
+  $("rMsg").textContent = "Đang quay...";
+  $("reel").classList.remove("win");
+  $("machine").classList.remove("done");
+  $("machine").classList.add("spinning");
+  let step = 0;
+  (function tick(){
+    if (++step < 28){
+      show(CHARS[step % CHARS.length]);
+      spinTimer = setTimeout(tick, 50 + step * step / 2);
+      return;
+    }
+    show(winner);
+    $("machine").classList.remove("spinning");
+    $("prize").textContent = winner.emoji;
+    $("prize").style.background = COLORS[Math.floor(Math.random() * COLORS.length)];
+    $("machine").classList.add("done");
+    $("reel").classList.add("win");
+    $("rMsg").textContent = "Hôm nay bạn sẽ đi chơi cùng " + winner.name + " đó !!!";
+    $("hint").textContent = "✨ Vặn núm để quay lại lần nữa ✨";
+    $("spin").disabled = false;
+    $("meet").hidden = false;
+    celebrate();
+  })();
+};
+$("meet").onclick = () => {
+  const c = winner;
+  closeLucky();
+  $("loadText").textContent = "Đang kết nối với " + c.name + " " + c.emoji + "...";
+  $("loader").classList.add("run");
+  $("loader").hidden = false;
+  setTimeout(() => {
+    $("loader").hidden = true;
+    $("loader").classList.remove("run");
+    $("loadText").textContent = "Đợi web load một chút nhé ♡";
+    location.hash = c.id;
+  }, 1900);
+};
+$("luckyClose").onclick = closeLucky;
 
 onhashchange = () => { closeLucky(); route(); };
 route();
 
 // ===== bling bling =====
 for (let i = 0; i < 18; i++){
-const e = make("span", "bling", i % 3 ? "✦" : "✧");
-// dạt hai bên mép để không che chữ
-e.style.cssText = left:${(i % 2 ? 88 : 1) + Math.random() * 8}%;top: {10 + Math.random() * 16}px;animation-delay:-latex
-{Math.random() * 2}s`; document.body.append(e); } addEventListener("pointerdown", ev =&gt; { for (let i = 0; i &lt; 6; i++){ const e = make("span", "pop", ["✦","♡","✧"][i % 3]); e.style.cssText = `left:
-
-{ev.clientX - 8}px;top: {Math.cos(i) * 42}px;--y:${Math.sin(i) * 42}px`;
-e.onanimationend = () => e.remove();
-document.body.append(e);
+  const e = make("span", "bling", i % 3 ? "✦" : "✧");
+  // dạt hai bên mép để không che chữ
+  e.style.cssText = `left:${(i % 2 ? 88 : 1) + Math.random() * 8}%;top:${Math.random() * 96}%;font-size:${10 + Math.random() * 16}px;animation-delay:-${Math.random() * 2}s`;
+  document.body.append(e);
 }
+addEventListener("pointerdown", ev => {
+  for (let i = 0; i < 6; i++){
+    const e = make("span", "pop", ["✦","♡","✧"][i % 3]);
+    e.style.cssText = `left:${ev.clientX - 8}px;top:${ev.clientY - 12}px;--x:${Math.cos(i) * 42}px;--y:${Math.sin(i) * 42}px`;
+    e.onanimationend = () => e.remove();
+    document.body.append(e);
+  }
 });
 </script>
-<!-- ===== BONG BÓNG THỎ: dán cả khối này ngay TRƯỚC </body> ===== -->
-<style>
-#bunny{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:7;width:62px;height:62px;border-radius:50%;border:2px solid var(--pink);background:radial-gradient(circle at 35% 30%,#fff 55%,#e8f6ea);box-shadow:0 0 0 4px #fff,0 0 18px 6px #9bdcac99;font-size:1rem;color:var(--deep);animation:bfloat 2.4s ease-in-out infinite}
-#bunny::before,#bunny::after{content:"";position:absolute;bottom:52px;width:18px;height:36px;border-radius:50%;background:#fff;border:2px solid var(--pink);box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 12px #ffd6e5;z-index:-1}
-#bunny::before{left:8px;rotate:-14deg}#bunny::after{right:8px;rotate:14deg}
-#bunny i{position:absolute;font-style:normal;color:#e8b923;animation:twinkle 1.2s ease-in-out infinite}
-@keyframes bfloat{50%{translate:0 -6px}}
-body:has(#menu[hidden]) #bunny{display:none}
-#bpanel{position:fixed;inset:0;z-index:8;background:#2f5a41cc;overflow-y:auto;padding:24px 16px;display:flex}
-#bpanel>div{margin:auto;width:min(420px,100%);background:#fff;border-radius:24px;padding:18px;border:3px solid var(--pink)}
-#bpanel h3{color:var(--rose);margin:12px 0 4px}
-#bpanel input:not([type=checkbox]),#bpanel textarea{width:100%;font:inherit;color:var(--deep);padding:9px 14px;margin-top:8px;border:2px solid var(--pink);border-radius:16px;background:#fff}
-#bpanel label{display:block;margin-top:8px}
-#bpanel .row{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:8px}
-</style>
-<button id="bunny" aria-label="Liên hệ và đăng nhập creator">•ᴗ•<i style="left:-8px;top:2px">✦</i><i style="right:-8px;bottom:0;animation-delay:-.6s">✧</i></button>
-<div id="bpanel" role="dialog" aria-modal="true" hidden><div>
-<h3>Liên hệ</h3>
-<a class="btn" href="https://www.facebook.com/share/1FTvAsHNuu/" target="_blank" rel="noopener">Facebook của Kazn ♡</a>
-<p id="bstatus"></p>
-<form id="blogin">
-<h3>Đăng nhập creator</h3>
-<input id="bu" placeholder="Tên đăng nhập" autocomplete="username" autocapitalize="off" required>
-<input id="bp" type="password" placeholder="Mật khẩu" autocomplete="current-password" required>
-<p id="berr" aria-live="polite"></p>
-<button class="btn fill">Đăng nhập</button>
-</form>
-<div id="badmin" hidden>
-<h3>Trạng thái của creator</h3>
-<textarea id="bst" rows="2"></textarea>
-<button type="button" class="btn" id="bsavest">Lưu trạng thái</button>
-<form id="bform">
-<h3>Thêm / sửa char</h3>
-<input id="fn" placeholder="Tên char" required>
-<input id="fe" placeholder="Emoji (vd 🐰)">
-<input id="fl" type="url" placeholder="Link char (https://...)" required>
-<textarea id="fd" rows="3" placeholder="Thông tin char"></textarea>
-<input id="ft" placeholder="Tags, cách nhau bằng dấu phẩy">
-<label>Ảnh char <input id="fi" type="file" accept="image/*"></label>
-<label><input id="fa" type="checkbox"> Nội dung 18+</label>
-<label><input id="fw" type="checkbox" checked> Gắn nhãn Mới nhất</label>
-<button class="btn fill">Lưu char</button>
-</form>
-<div id="blist"></div>
-<button type="button" class="btn fill" id="bexport">Tải file kazn-data.js để đăng lên web</button>
-<button type="button" class="btn" id="bout">Đăng xuất</button>
-</div>
-<button type="button" class="btn" id="bclose">Đóng</button>
-</div></div>
-<script src="kazn-data.js"></script>
-<script>
-(() => {
-const get = (s,k) => { try { return s.getItem(k); } catch { return null; } };
-const admin = get(sessionStorage,"kz_in") === "1";
-let data = window.KAZN || {status:"",chars:[]};
-if (admin) try { data = JSON.parse(get(localStorage,"kz_draft")) || data; } catch {}
-
-// trộn char mới vào web
-CHARS.push(...data.chars);
-for (const t of new Set(data.chars.flatMap(c => c.tags))){
-if (tagBtns.some(b => b.textContent === t)) continue;
-const b = make("button","",t);
-b.onclick = () => { picked.has(t) ? picked.delete(t) : picked.add(t); b.classList.toggle("on",picked.has(t)); drawTags(); render(); };
-tagBtns.push(b); $`("filters").insertBefore(b, allBtn);
-}
-drawTags(); render();
-if (data.chars.some(c => "#" + c.id === location.hash)) route();
-
-const showStatus = () => $("bstatus").textContent = data.status ? "💬 " + data.status : ""; showStatus(); $("bunny").onclick = () => $("bpanel").hidden = false; $("bclose").onclick = () => `$("bpanel").hidden = true;
-
-const hash = s => { let a=0xdeadbeef,b=0x41c6ce57; for (const ch of s){ const k=ch.charCodeAt(0); a=Math.imul(a^k,2654435761); b=Math.imul(b^k,1597334677); } return (a>>>0).toString(36)+(b>>>0).toString(36); };
-latex
-("blogin").onsubmit = e =&gt; { e.preventDefault(); if (hash(
-
-("bu").value.trim() + ":" +  ("berr").textContent = "Sai tên đăng nhập hoặc mật khẩu.";
-try { sessionStorage.setItem("kz_in","1"); sessionStorage.setItem("kz_open","1"); location.reload(); }
-catch { $`("berr").textContent = "Trình duyệt đang chặn lưu dữ liệu."; }
-};
-if (!admin) return;
-
-$("blogin").hidden = true; $("badmin").hidden = false; $("bst").value = data.status; if (get(sessionStorage,"kz_open")) $("bpanel").hidden = false;
-$("bclose").addEventListener("click", () =&gt; sessionStorage.removeItem("kz_open")); const save = () =&gt; { try { localStorage.setItem("kz_draft", JSON.stringify(data)); return true; } catch { alert("Không lưu được (bộ nhớ đầy hoặc bị chặn). Thử ảnh nhỏ hơn nha."); return false; } }; $("bsavest").onclick = () => { data.status = `$("bst").value.trim(); if (save()){ showStatus(); alert("Đã lưu trạng thái."); } };
-
-const shrink = file => new Promise((ok,no) => {
-const img = new Image();
-img.onload = () => { const k = Math.min(1, 500/img.width), c = document.createElement("canvas"); c.width = img.widthk; c.height = img.heightk; c.getContext("2d").drawImage(img,0,0,c.width,c.height); ok(c.toDataURL("image/jpeg",.8)); };
-img.onerror = no; img.src = URL.createObjectURL(file);
-});
-let editing = null;
-latex
-("bform").onsubmit = async e =&gt; { e.preventDefault(); let image = editing ? editing.image : ""; if (
-
-("fi").files[0]) try { image = await shrink(latex
-("fi").files[0]); } catch { return alert("Không đọc được ảnh này."); } const tags = 
-
-("ft").value.split(",").map(t => t.trim()).filter(t => t && t !== "NSFW");
-if (latex
-("fa").checked) tags.push("NSFW"); const c = {id: editing ? editing.id : "c" + Date.now(), name:
-
-("fn").value.trim(), emoji: ("fw").checked, tags, desc: ("fl").value.trim()};
-if (!c.link.startsWith("https://")) return alert("Link phải bắt đầu bằng https://");
-const i = data.chars.findIndex(x => x.id === c.id);
-i < 0 ? data.chars.push(c) : data.chars[i] = c;
-if (save()) location.reload();
-};
-for (const c of data.chars){
-const row = make("div","row"), ed = make("button","back","Sửa"), del = make("button","back","Xóa");
-ed.onclick = () => { editing = c;  ("fe").value=c.emoji;  ("fd").value=c.desc;  ("fa").checked=c.tags.includes("NSFW");  ("bform").scrollIntoView(); };
-del.onclick = () => { if (confirm("Xóa " + c.name + "?")){ data.chars = data.chars.filter(x => x !== c); if (save()) location.reload(); } };
-row.append(make("span","",c.name), ed, del); latex
-("blist").append(row); } 
-
-("bexport").onclick = () => {
-const a = docum
+</body>
+</html>
