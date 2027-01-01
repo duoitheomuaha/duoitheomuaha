@@ -153,7 +153,7 @@ body.note{background:#efe7e4 repeating-linear-gradient(transparent 0 26px,#fff 2
 .hint{font-weight:700;margin:10px 0 0;color:#fff;text-shadow:0 0 6px #ffe98a,0 0 14px #ffe98a;animation:shine 1.4s ease-in-out infinite}
 @keyframes shine{50%{opacity:.55}}
 
-/* ===== hồng pastel + bling ===== /
+/* ===== hồng pastel + bling ===== */
 :root{--pale:#fdf0f5;--blush:#f9dbe5;--pink:#f5b8d0;--rose:#d95a87;--deep:#7a3552}
 body{background:linear-gradient(180deg,#f9d5e1,#fdeef4 45%,#fbe0ea) fixed}
 body.note{background:#fbe2eb repeating-linear-gradient(transparent 0 26px,#fff 26px 29px)}
@@ -169,9 +169,9 @@ h1{background:linear-gradient(110deg,#d95a87 30%,#f6a3c3 45%,#fff0f6 50%,#f6a3c3
 .pop{position:fixed;z-index:10;pointer-events:none;color:#fff;text-shadow:0 0 6px #f3669a;animation:burst .7s ease-out forwards}
 @keyframes burst{to{translate:var(--x) var(--y);opacity:0;rotate:180deg}}
 @media (prefers-reduced-motion:reduce){.bling,.pop,.avatar i,.menu a,.btn.fill,h1{animation:none!important}.pop{display:none}}
-/ ===== giấy trắng kẻ hồng + lề ===== /
+/* ===== giấy trắng kẻ hồng + lề ===== */
 body.note{
---le:max(28px, calc(50% - 368px)); / vị trí đường lề /
+--le:max(28px, calc(50% - 368px)); /* vị trí đường lề */
 background-color:#fff;
 background-image:
 linear-gradient(90deg,
@@ -182,10 +182,10 @@ repeating-linear-gradient(
 transparent 0 27px,
 #f7c6d8 27px 28px);
 }
-/ đẩy nội dung qua phải để không đè lên lề /
+/* đẩy nội dung qua phải để không đè lên lề */
 body.note #home,
 body.note #foot{padding-left:44px}
-/ ===== xanh lá pastel ===== */
+/* ===== xanh lá pastel ===== */
 :root{--pale:#f1f9f2;--blush:#dcf0df;--pink:#b5dcbc;--rose:#4a9464;--deep:#2f5a41}
 body{background-image:linear-gradient(180deg,#d9efdd,#f2faf3 45%,#e3f3e5)}
 body.note{
@@ -538,13 +538,13 @@ link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%2210hcu6tY
 },
 ];
 // ==================================
-const $` = id => document.getElementById(id);
+const $ = id => document.getElementById(id);
 
 function make(type, cls, text){
-const e = document.createElement(type);
-if (cls) e.className = cls;
-if (text) e.textContent = text;
-return e;
+  const e = document.createElement(type);
+  if (cls) e.className = cls;
+  if (text) e.textContent = text;
+  return e;
 }
 const chips = tags => tags.map(t => make("span", t === "NSFW" ? "adult" : "", t));
 
@@ -552,30 +552,34 @@ let listScroll = 0;
 const PAGES = { "": "menu", "#nha-tre": "home", "#commission": "commission", "#nen-tang": "nen-tang" };
 // Mỗi mục, mỗi char có địa chỉ riêng: trang.html#ma
 function route(){
-const c = CHARS.find(x => "#" + x.id === location.hash);
-if (c && c.tags.includes("NSFW") && !confirm("Nội dung 18+. Bạn đã đủ 18 tuổi chưa?")){
-history.replaceState(null, "", "#nha-tre");
-return route();
-}
-const page = c ? "room" : PAGES[location.hash] || "menu";
-const fromRoom = !$("room").hidden; if (c && !$("home").hidden) listScroll = scrollY;
-for (const id of ["menu", "home", "commission", "nen-tang", "room"]) $(id).hidden = id !== page; $("foot").hidden = page !== "home";
-document.body.classList.toggle("note", page === "home");
-setTimeout(() => scrollTo(0, page === "home" && fromRoom ? listScroll : 0));
-document.title = c ? c.name : "Đuổi Theo Mùa Hạ";
-if (!c) return;
-$("dName").textContent = c.name + " " + c.emoji; $("dTags").replaceChildren(...chips(c.tags));
-$("dDesc").textContent = c.desc; $("dDesc").hidden = !c.desc;
-`$("dChat").href = c.link;
-const story = ("dStory"), box = $("dStoryText");
-btn.hidden = !story;
-box.hidden = true;
-btn.textContent = "📖 Đọc story";
-btn.onclick = () => {
-box.textContent = story.content.textContent.trim();
-box.hidden = !box.hidden;
-btn.textContent = box.hidden ? "📖 Đọc story" : "Thu gọn story ▴";
-};
+  const c = CHARS.find(x => "#" + x.id === location.hash);
+  if (c && c.tags.includes("NSFW") && !confirm("Nội dung 18+. Bạn đã đủ 18 tuổi chưa?")){
+    history.replaceState(null, "", "#nha-tre");
+    return route();
+  }
+  const page = c ? "room" : PAGES[location.hash] || "menu";
+  const fromRoom = !$("room").hidden;
+  if (c && !$("home").hidden) listScroll = scrollY;
+  for (const id of ["menu", "home", "commission", "nen-tang", "room"]) $(id).hidden = id !== page;
+  $("foot").hidden = page !== "home";
+  document.body.classList.toggle("note", page === "home");
+  setTimeout(() => scrollTo(0, page === "home" && fromRoom ? listScroll : 0));
+  document.title = c ? c.name : "Đuổi Theo Mùa Hạ";
+  if (!c) return;
+  $("dName").textContent = c.name + " " + c.emoji;
+  $("dTags").replaceChildren(...chips(c.tags));
+  $("dDesc").textContent = c.desc;
+  $("dDesc").hidden = !c.desc;
+  $("dChat").href = c.link;
+  const story = $("story-" + c.id), btn = $("dStory"), box = $("dStoryText");
+  btn.hidden = !story;
+  box.hidden = true;
+  btn.textContent = "📖 Đọc story";
+  btn.onclick = () => {
+    box.textContent = story.content.textContent.trim();
+    box.hidden = !box.hidden;
+    btn.textContent = box.hidden ? "📖 Đọc story" : "Thu gọn story ▴";
+  };
 }
 
 // bỏ dấu để gõ "lam phuc minh" vẫn ra
@@ -583,132 +587,163 @@ const plain = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, 
 const picked = new Set();
 
 function makeCard(c){
-const card = make("button", "card");
-const pic = make("div", "pic", c.image ? "" : c.emoji);
-if (c.image){ const img = make("img"); img.src = c.image; img.alt = c.name; img.onerror = () => pic.textContent = c.emoji; pic.append(img); }
-const tags = make("div", "tags");
-tags.append(...chips(c.tags));
-card.append(pic, make("b", "", c.name + " " + c.emoji), tags);
-card.append(make("span", "tape"));
-if (c.isNew) card.append(make("span", "new", "Mới nhất"));
-card.onclick = () => location.hash = c.id;
-return card;
+  const card = make("button", "card");
+  const pic = make("div", "pic", c.image ? "" : c.emoji);
+  if (c.image){
+    const img = make("img");
+    img.src = c.image; img.alt = c.name;
+    img.onerror = () => pic.textContent = c.emoji;
+    pic.append(img);
+  }
+  const tags = make("div", "tags");
+  tags.append(...chips(c.tags));
+  card.append(pic, make("b", "", c.name + " " + c.emoji), tags);
+  card.append(make("span", "tape"));
+  if (c.isNew) card.append(make("span", "new", "Mới nhất"));
+  card.onclick = () => location.hash = c.id;
+  return card;
 }
 
 function render(){
-const q = plain(("grid").replaceChildren(...list.map(makeCard));
-$`("empty").hidden = list.length > 0;
+  const q = plain($("search").value.trim());
+  const list = CHARS.filter(c =>
+    plain(c.name + " " + c.tags.join(" ")).includes(q) &&
+    [...picked].every(t => c.tags.includes(t)));
+  $("grid").replaceChildren(...list.map(makeCard));
+  $("empty").hidden = list.length > 0;
 }
 
 // hiện sẵn SHOWN tag, còn lại nằm trong nút "Tất cả"
 const SHOWN = 6;
 let expanded = false;
 const tagBtns = [...new Set(CHARS.flatMap(c => c.tags))].map(t => {
-const b = make("button", "", t);
-b.onclick = () => {
-picked.has(t) ? picked.delete(t) : picked.add(t);
-b.classList.toggle("on", picked.has(t));
-drawTags();
-render();
-};
-return b;
+  const b = make("button", "", t);
+  b.onclick = () => {
+    picked.has(t) ? picked.delete(t) : picked.add(t);
+    b.classList.toggle("on", picked.has(t));
+    drawTags();
+    render();
+  };
+  return b;
 });
-const allBtn = make("button", "", "");
+const allBtn = make("button");
 allBtn.onclick = () => { expanded = !expanded; drawTags(); };
 function drawTags(){
-// tag đang chọn thì vẫn hiện dù đã thu gọn
-tagBtns.forEach((b, i) => b.hidden = !expanded && i >= SHOWN && !picked.has(b.textContent));
-allBtn.textContent = expanded ? "Thu gọn ▴" : "Tất cả ▾";
-allBtn.hidden = tagBtns.length <= SHOWN;
+  // tag đang chọn thì vẫn hiện dù đã thu gọn
+  tagBtns.forEach((b, i) => b.hidden = !expanded && i >= SHOWN && !picked.has(b.textContent));
+  allBtn.textContent = expanded ? "Thu gọn ▴" : "Tất cả ▾";
+  allBtn.hidden = tagBtns.length <= SHOWN;
 }
-$("filters").append(...tagBtns, allBtn); drawTags(); $("search").oninput = render;
+$("filters").append(...tagBtns, allBtn);
+drawTags();
+$("search").oninput = render;
 render();
+
 // bấm 1 trong 3 mục thì hiện thanh load rồi mới vào
 for (const a of document.querySelectorAll(".menu a")) a.onclick = e => {
-e.preventDefault();
-$("loader").classList.add("run"); $("loader").hidden = false;
-setTimeout(() => {
-location.hash = a.getAttribute("href");
-setTimeout(() => { $("loader").hidden = true; $("loader").classList.remove("run"); }, 50);
-}, 1900);
+  e.preventDefault();
+  $("loader").classList.add("run");
+  $("loader").hidden = false;
+  setTimeout(() => {
+    location.hash = a.getAttribute("href");
+    setTimeout(() => { $("loader").hidden = true; $("loader").classList.remove("run"); }, 50);
+  }, 1900);
 };
+
 // ===== máy quay may mắn =====
 let winner = null, spinTimer = null;
 const COLORS = ["#a8d8b3","#dcf0df","#c9b6ff","#ffe29a","#b5e3d0"];
 // mỗi char là một viên trong lồng kính
 [[18,132],[62,146],[108,142],[148,124],[36,98],[84,108],[126,94],[8,88],[62,70],[108,56],[150,78],[30,66]].forEach(([x,y],i) => {
-const c = CHARS[i % CHARS.length], b = make("div", "ball", c.emoji);
-b.style.cssText = left:${x}px;top:{COLORS[i % COLORS.length]};--x:{-20 - i * 7 % 60}px;animation-delay:-("globe").append(b);
+  const c = CHARS[i % CHARS.length], b = make("div", "ball", c.emoji);
+  b.style.cssText = `left:${x}px;top:${y}px;background:${COLORS[i % COLORS.length]};--x:${(i % 2 ? 1 : -1) * (10 + i * 5 % 30)}px;--y:${-20 - i * 7 % 60}px;animation-delay:-${i * 0.07}s`;
+  $("globe").append(b);
 });
-function show(c){ ("rName").textContent = c.name; }
+function show(c){ $("rEmoji").textContent = c.emoji; $("rName").textContent = c.name; }
 function closeLucky(){
-clearTimeout(spinTimer);
-latex
-("lucky").hidden = true; document.querySelectorAll(".confetti").forEach(e =&gt; e.remove()); } function celebrate(){ for (let i = 0; i &lt; 40; i++){ const e = make("span", "confetti", ["♡","✿","✦","🎉"][i % 4]); e.style.left = Math.random() * 100 + "%"; e.style.animationDelay = Math.random() + "s"; e.onanimationend = () =&gt; e.remove(); 
-
-("lucky").append(e);
+  clearTimeout(spinTimer);
+  $("spin").disabled = false;
+  $("lucky").hidden = true;
+  document.querySelectorAll(".confetti").forEach(e => e.remove());
 }
+function celebrate(){
+  for (let i = 0; i < 40; i++){
+    const e = make("span", "confetti", ["♡","✿","✦","🎉"][i % 4]);
+    e.style.left = Math.random() * 100 + "%";
+    e.style.animationDelay = Math.random() + "s";
+    e.onanimationend = () => e.remove();
+    $("lucky").append(e);
+  }
 }
-latex
-("luckyOpen").onclick = () =&gt; { 
-
-("lucky").hidden = false;
-("rName").textContent = "Vặn núm đi nè";
-("hint").textContent = "✨ Bấm vào núm vặn để quay ✨";
-("meet").hidden = true;
-latex
-("machine").classList.remove("spinning", "done"); }; 
-
-("spin").onclick = () => {
-// không trùng em vừa ra
-const pool = CHARS.filter(c => c !== winner);
-winner = pool[Math.floor(Math.random() * pool.length)];
-("meet").hidden = true;
-("reel").classList.remove("win");
-("machine").classList.add("spinning");
-let step = 0;
-(function tick(){
-if (++step < 28){
-show(CHARS[step % CHARS.length]);
-spinTimer = setTimeout(tick, 50 + step * step / 2);
-return;
-}
-show(winner);
-("prize").textContent = winner.emoji;
-("machine").classList.add("done");
-("rMsg").textContent = "Hôm nay bạn sẽ đi chơi cùng " + winner.name + " đó !!!";
-("spin").disabled = false;
-latex
-("meet").hidden = false; celebrate(); })(); }; 
-
-("meet").onclick = () => {
-const c = winner;
-closeLucky();
-("loader").classList.add("run");
-latex
-("loader").hidden = false; setTimeout(() =&gt; { 
-
-("loader").hidden = true;
-("loadText").textContent = "Đợi web load một chút nhé ♡";
-location.hash = c.id;
-}, 1900);
+$("luckyOpen").onclick = () => {
+  $("lucky").hidden = false;
+  $("rEmoji").textContent = "🎀";
+  $("rName").textContent = "Vặn núm đi nè";
+  $("rMsg").textContent = "";
+  $("hint").textContent = "✨ Bấm vào núm vặn để quay ✨";
+  $("meet").hidden = true;
+  $("machine").classList.remove("spinning", "done");
 };
-$`("luckyClose").onclick = closeLucky;
+$("spin").onclick = () => {
+  // không trùng em vừa ra
+  const pool = CHARS.filter(c => c !== winner);
+  winner = pool[Math.floor(Math.random() * pool.length)];
+  $("spin").disabled = true;
+  $("rMsg").textContent = "";
+  $("meet").hidden = true;
+  $("reel").classList.remove("win");
+  $("machine").classList.remove("done");
+  $("machine").classList.add("spinning");
+  let step = 0;
+  (function tick(){
+    if (++step < 28){
+      show(CHARS[step % CHARS.length]);
+      spinTimer = setTimeout(tick, 50 + step * step / 2);
+      return;
+    }
+    show(winner);
+    $("prize").textContent = winner.emoji;
+    $("machine").classList.remove("spinning");
+    $("machine").classList.add("done");
+    $("reel").classList.add("win");
+    $("rMsg").textContent = "Hôm nay bạn sẽ đi chơi cùng " + winner.name + " đó !!!";
+    $("spin").disabled = false;
+    $("meet").hidden = false;
+    celebrate();
+  })();
+};
+$("meet").onclick = () => {
+  const c = winner;
+  closeLucky();
+  $("loadText").textContent = "Đang kết nối với " + c.name + " ♡";
+  $("loader").classList.add("run");
+  $("loader").hidden = false;
+  setTimeout(() => {
+    $("loader").hidden = true;
+    $("loader").classList.remove("run");
+    $("loadText").textContent = "Đợi web load một chút nhé ♡";
+    location.hash = c.id;
+  }, 1900);
+};
+$("luckyClose").onclick = closeLucky;
 
 onhashchange = () => { closeLucky(); route(); };
 route();
 
 // ===== bling bling =====
 for (let i = 0; i < 18; i++){
-const e = make("span", "bling", i % 3 ? "✦" : "✧");
-// dạt hai bên mép để không che chữ
-e.style.cssText = left:${(i % 2 ? 88 : 1) + Math.random() * 8}%;top:{10 + Math.random() * 16}px;animation-delay:-latex
-{Math.random() * 2}s`; document.body.append(e); } addEventListener("pointerdown", ev =&gt; { for (let i = 0; i &lt; 6; i++){ const e = make("span", "pop", ["✦","♡","✧"][i % 3]); e.style.cssText = `left:
-
-{ev.clientX - 8}px;top:{Math.cos(i) * 42}px;--y:${Math.sin(i) * 42}px`;
-e.onanimationend = () => e.remove();
-document.body.append(e);
+  const e = make("span", "bling", i % 3 ? "✦" : "✧");
+  // dạt hai bên mép để không che chữ
+  e.style.cssText = `left:${(i % 2 ? 88 : 1) + Math.random() * 8}%;top:${Math.random() * 96}%;font-size:${10 + Math.random() * 16}px;animation-delay:-${Math.random() * 2}s`;
+  document.body.append(e);
 }
+addEventListener("pointerdown", ev => {
+  for (let i = 0; i < 6; i++){
+    const e = make("span", "pop", ["✦","♡","✧"][i % 3]);
+    e.style.cssText = `left:${ev.clientX - 8}px;top:${ev.clientY - 8}px;--x:${Math.cos(i) * 42}px;--y:${Math.sin(i) * 42}px`;
+    e.onanimationend = () => e.remove();
+    document.body.append(e);
+  }
 });
 </script>
 </body>
